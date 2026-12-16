@@ -10,7 +10,7 @@ export const metadata = { title: "Competitions — Nethmini Rathnayake" };
 export default function CompetitionsPage() {
   return (
     <SiteShell current="/competitions" accent="clay" accent2="blue">
-      <section className="soft soft-white p-7 sm:p-10">
+      <section style={toneStyle("clay")} className="panel p-7 text-center sm:p-10">
         <h1 className="font-display text-4xl sm:text-5xl">Competitions &amp; awards</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">
           Exhibitions and contests at the University of Moratuwa where I got to build, demo and
@@ -24,7 +24,7 @@ export default function CompetitionsPage() {
             key={c.slug}
             href={`/competitions/${c.slug}`}
             style={toneStyle(c.accent)}
-            className={`soft group flex flex-col overflow-hidden p-3 transition-transform hover:-translate-y-1 ${
+            className={`cream-card group flex flex-col overflow-hidden p-3 transition-transform hover:-translate-y-1 ${
               i === 0 ? "md:col-span-3 md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-6" : ""
             }`}
           >
@@ -60,7 +60,7 @@ export default function CompetitionsPage() {
         ))}
       </div>
 
-      <section id="awards" style={toneStyle("mustard")} className="soft mt-6 p-7">
+      <section id="awards" style={toneStyle("mustard")} className="panel mt-6 p-7">
         <h2 className="font-display text-2xl">Awards &amp; achievements</h2>
         <ul className="mt-4 space-y-2.5 text-ink/85">
           {awards.map((a) => (

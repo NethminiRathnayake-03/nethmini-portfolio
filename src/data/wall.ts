@@ -1,11 +1,11 @@
 import {
   competitions,
+  engagements,
   profile,
   projects,
   skills,
   type Accent,
 } from "@/data/content";
-
 
 export type IconName =
   | "user"
@@ -16,11 +16,12 @@ export type IconName =
   | "cpu"
   | "trophy"
   | "mail"
-  | "rocket";
+  | "rocket"
+  | "building";
 
 export type WallCard = {
   id: string;
-  kind: "project" | "about" | "skill" | "competition" | "contact";
+  kind: "project" | "about" | "skill" | "competition" | "contact" | "industry" | "photo";
   tag: string;
   title: string;
   blurb: string;
@@ -39,151 +40,259 @@ export type WallCard = {
 
 /** Strings across the wall. x/y are % of the stage; sag is % of stage height. */
 export const strings = [
-  { id: "s1", x1: 1.5, x2: 98.5, y0: 6.4, sag: 1.3 },
-  { id: "s2l", x1: 2, x2: 37, y0: 29.2, sag: 1.2 },
-  { id: "s2r", x1: 63, x2: 98, y0: 29.2, sag: 1.2 },
-  { id: "s3l", x1: 1.5, x2: 26, y0: 52.2, sag: 1.1 },
-  { id: "s3r", x1: 70, x2: 98.5, y0: 52.2, sag: 1.1 },
+  { id: "a", x1: 1, x2: 99, y0: 5, sag: 1.0 },
+  { id: "b", x1: 1, x2: 99, y0: 21.9, sag: 1.0 },
+  { id: "cl", x1: 1, x2: 36, y0: 38.8, sag: 1.0 },
+  { id: "cr", x1: 66, x2: 99, y0: 38.8, sag: 1.0 },
+  { id: "dl", x1: 11.5, x2: 23, y0: 55.7, sag: 1.0 },
+  { id: "dr", x1: 77, x2: 99, y0: 55.7, sag: 1.0 },
 ];
 
-export const CARD_W = 9.6;
+export const CARD_W = 8.8;
+const cx = (i: number) => 5.8 + i * 11.05;
+const tilts = [-2.2, 1.6, -1.2, 2.3, -1.7, 1.2, -2.4, 1.9, -1.4];
 
-const projectCx = (i: number) => 8.2 + i * 13.9;
-const tilt = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.2, -2.4];
+type Draft = Omit<WallCard, "string" | "cx" | "r">;
 
-const projectIcons: IconName[] = ["rocket", "rocket", "rocket", "rocket", "rocket", "cpu", "rocket"];
-
-const projectCards: WallCard[] = projects.map((p, i) => ({
+const projectDrafts: Draft[] = projects.map((p) => ({
   id: p.slug,
   kind: "project",
   tag: `Project · ${p.year}`,
   title: p.short,
   blurb: p.description,
   accent: p.accent,
-  icon: projectIcons[i],
+  icon: "rocket",
   image: p.cover,
   chips: p.stack.slice(0, 4),
   href: `/projects/${p.slug}`,
   cta: "View project",
-  string: "s1",
-  cx: projectCx(i),
-  r: tilt[i % tilt.length],
 }));
+const P = Object.fromEntries(projectDrafts.map((d) => [d.id, d]));
 
-const skillById = Object.fromEntries(skills.map((s) => [s.id, s]));
-const skillCard = (
-  id: string,
-  icon: IconName,
-  accent: Accent,
-  string: string,
-  cx: number,
-  r: number
-): WallCard => ({
+const sk = Object.fromEntries(skills.map((s) => [s.id, s]));
+const skill = (id: string, icon: IconName, accent: Accent): Draft => ({
   id: `skill-${id}`,
   kind: "skill",
   tag: "Key skills",
-  title: skillById[id].group,
-  blurb: skillById[id].blurb,
+  title: sk[id].group,
+  blurb: sk[id].blurb,
   accent,
   icon,
-  chips: skillById[id].items,
+  chips: sk[id].items,
   href: `/skills#${id}`,
   cta: "View skills",
-  string,
-  cx,
-  r,
 });
 
 const comp = Object.fromEntries(competitions.map((c) => [c.slug, c]));
+const competition = (slug: string, chips: string[]): Draft => ({
+  id: slug,
+  kind: "competition",
+  tag: "Competition",
+  title: comp[slug].short,
+  blurb: comp[slug].blurb,
+  accent: comp[slug].accent,
+  icon: "trophy",
+  image: comp[slug].cover,
+  chips,
+  href: `/competitions/${slug}`,
+  cta: "View competition",
+});
 
-export const wallCards: WallCard[] = [
-  ...projectCards,
+const eng = Object.fromEntries(engagements.map((e) => [e.slug, e]));
+const industry = (slug: string, title: string, chips: string[]): Draft => ({
+  id: `industry-${slug}`,
+  kind: "industry",
+  tag: slug === "dart-global" ? "Client work" : "Industry",
+  title,
+  blurb: eng[slug].blurb,
+  accent: eng[slug].accent,
+  icon: "building",
+  image: eng[slug].cover,
+  chips,
+  href: `/industry/${slug}`,
+  cta: "View photos & details",
+});
 
+const snap = (
+  id: string,
+  title: string,
+  image: string,
+  blurb: string,
+  href: string,
+  tag: string,
+  accent: Accent
+): Draft => ({
+  id,
+  kind: "photo",
+  tag,
+  title,
+  blurb,
+  accent,
+  icon: "building",
+  image,
+  href,
+  cta: "Open the photos",
+});
+
+const about: Draft = {
+  id: "about",
+  kind: "about",
+  tag: "About me",
+  title: "Hi, I'm Nethmini",
+  blurb:
+    "IT & Management undergraduate at the University of Moratuwa. I like owning things end to end, from database schema to live infrastructure, and from sensor to server.",
+  accent: "plum",
+  icon: "user",
+  image: profile.photo,
+  chips: ["CGPA 3.67", "Dean's List", "Auspify intern"],
+  href: "/about",
+  cta: "View about me",
+};
+
+const contact: Draft = {
+  id: "contact",
+  kind: "contact",
+  tag: "Get in touch",
+  title: "Contact",
+  blurb:
+    "Open to software engineering and full-stack internships. Send a message or email me directly.",
+  accent: "sage",
+  icon: "mail",
+  chips: [profile.email],
+  href: "/contact",
+  cta: "Get in touch",
+};
+
+const fitTeam = snap(
+  "snap-fit-team",
+  "Team at FIT Expo",
+  "/photos/projects/fitexpo/fit-2.jpg",
+  "The Smart Abacus team at the FIT Expo 2025 exhibition.",
+  "/competitions/fit-expo-2025",
+  "Snapshot · FIT Expo",
+  "clay"
+);
+
+const rows: { string: string; cards: [Draft, number][] }[] = [
   {
-    id: "about",
-    kind: "about",
-    tag: "About me",
-    title: "Hi, I'm Nethmini",
-    blurb:
-      "IT & Management undergraduate at the University of Moratuwa. I like owning things end to end, from database schema to live infrastructure, and from sensor to server.",
-    accent: "plum",
-    icon: "user",
-    image: profile.photo,
-    chips: ["CGPA 3.67", "Dean's List", "Auspify intern"],
-    href: "/about",
-    cta: "View about me",
-    string: "s2l",
-    cx: 7.2,
-    r: -2,
+    string: "a",
+    cards: [
+      [P["dart-global-pms"], cx(0)],
+      [P["swiftdrop"], cx(1)],
+      [P["jogylink"], cx(2)],
+      [P["vantage"], cx(3)],
+      [P["lexaspeakai"], cx(4)],
+      [P["smart-abacus"], cx(5)],
+      [P["inkwell"], cx(6)],
+      [fitTeam, cx(7)],
+      [
+        snap(
+          "snap-sysco-group",
+          "Industry Visit 1.0",
+          eng["sysco-labs"].cover!,
+          "Group photo from the Sysco LABS industry visit.",
+          "/industry/sysco-labs",
+          "Snapshot · Sysco LABS",
+          "clay"
+        ),
+        cx(8),
+      ],
+    ],
   },
-  skillCard("languages", "code", "blue", "s2l", 18.7, 1.5),
-  skillCard("web", "globe", "sage", "s2l", 30.2, -1.6),
-
   {
-    id: "fit-expo-2025",
-    kind: "competition",
-    tag: "Competition",
-    title: comp["fit-expo-2025"].short,
-    blurb: comp["fit-expo-2025"].blurb,
-    accent: "clay",
-    icon: "trophy",
-    image: comp["fit-expo-2025"].cover,
-    chips: ["Selected exhibitor", "Smart Abacus"],
-    href: "/competitions/fit-expo-2025",
-    cta: "View competition",
-    string: "s2r",
-    cx: 70.2,
-    r: 1.8,
+    string: "b",
+    cards: [
+      [about, cx(0)],
+      [skill("languages", "code", "blue"), cx(1)],
+      [skill("web", "globe", "sage"), cx(2)],
+      [skill("databases", "database", "mustard"), cx(3)],
+      [skill("tools", "wrench", "clay"), cx(4)],
+      [skill("embedded", "cpu", "plum"), cx(5)],
+      [competition("fit-expo-2025", ["Selected exhibitor", "Smart Abacus"]), cx(6)],
+      [competition("spark", ["Participant", "E&TE, UoM"]), cx(7)],
+      [competition("coderush", ["Participant", "INTECS, Faculty of IT"]), cx(8)],
+    ],
   },
   {
-    id: "spark",
-    kind: "competition",
-    tag: "Competition",
-    title: comp["spark"].short,
-    blurb: comp["spark"].blurb,
-    accent: "blue",
-    icon: "trophy",
-    chips: ["Participant", "E&TE, UoM"],
-    href: "/competitions/spark",
-    cta: "View competition",
-    string: "s2r",
-    cx: 81.7,
-    r: -1.4,
+    string: "cl",
+    cards: [
+      [industry("vitalhub", "VitalHub Lab", ["Industry Reconnaissance", "6-month module"]), cx(0)],
+      [industry("sysco-labs", "Sysco LABS", ["Industry Visit 1.0"]), cx(1)],
+      [industry("avantrio", "Avantrio", ["Startup insights"]), cx(2)],
+    ],
   },
   {
-    id: "coderush",
-    kind: "competition",
-    tag: "Competition",
-    title: comp["coderush"].short,
-    blurb: comp["coderush"].blurb,
-    accent: "sage",
-    icon: "trophy",
-    chips: ["Participant", "INTECS, Faculty of IT"],
-    href: "/competitions/coderush",
-    cta: "View competition",
-    string: "s2r",
-    cx: 93.2,
-    r: 2,
+    string: "cr",
+    cards: [
+      [industry("dart-global", "Dart Global", ["25-country client", "Team of 5"]), cx(6)],
+      [
+        snap(
+          "snap-vitalhub-group",
+          "With the VitalHub team",
+          eng["vitalhub"].cover!,
+          "Group photo at the VitalHub Innovations Lab visit.",
+          "/industry/vitalhub",
+          "Snapshot · VitalHub",
+          "blue"
+        ),
+        cx(7),
+      ],
+      [
+        snap(
+          "snap-fit-kids",
+          "Young testers",
+          "/photos/projects/smart-abacus/07-child-testing.jpg",
+          "A young visitor trying the Smart Abacus at FIT Expo.",
+          "/competitions/fit-expo-2025",
+          "Snapshot · FIT Expo",
+          "clay"
+        ),
+        cx(8),
+      ],
+    ],
   },
-
-  skillCard("databases", "database", "mustard", "s3l", 7.2, 1.8),
-  skillCard("tools", "wrench", "clay", "s3l", 18.7, -1.8),
-  skillCard("embedded", "cpu", "plum", "s3r", 76.5, -1.5),
-
   {
-    id: "contact",
-    kind: "contact",
-    tag: "Say hello",
-    title: "Contact",
-    blurb:
-      "Open to software engineering and full-stack internships. Email is the quickest way to reach me.",
-    accent: "sage",
-    icon: "mail",
-    chips: [profile.email],
-    href: "/contact",
-    cta: "View contact",
-    string: "s3r",
-    cx: 88,
-    r: 1.6,
+    string: "dl",
+    cards: [
+      [
+        snap(
+          "snap-avantrio",
+          "At Avantrio",
+          eng["avantrio"].cover!,
+          "Meeting with the team at the Avantrio office.",
+          "/industry/avantrio",
+          "Snapshot · Avantrio",
+          "plum"
+        ),
+        cx(1),
+      ],
+    ],
+  },
+  {
+    string: "dr",
+    cards: [
+      [
+        snap(
+          "snap-abacus-presenting",
+          "Presenting Smart Abacus",
+          "/photos/projects/smart-abacus/03-presenting-1.jpg",
+          "Showing school groups how the abacus responds to every bead.",
+          "/competitions/fit-expo-2025",
+          "Snapshot · FIT Expo",
+          "clay"
+        ),
+        cx(7),
+      ],
+      [contact, cx(8)],
+    ],
   },
 ];
+
+export const wallCards: WallCard[] = rows.flatMap((row) =>
+  row.cards.map(([d, x], i) => ({
+    ...d,
+    string: row.string,
+    cx: x,
+    r: tilts[(Math.round(x) + i) % tilts.length],
+  }))
+);

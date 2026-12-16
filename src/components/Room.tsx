@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Code,
+  Building2,
   Cpu,
   Database,
   Globe,
@@ -20,6 +21,7 @@ import {
   Wrench,
 } from "lucide-react";
 import RoomSvg from "@/components/RoomSvg";
+import { CalmPlayer } from "@/lib/calmPlayer";
 import { CARD_W, strings, wallCards, type IconName, type WallCard } from "@/data/wall";
 import { accents } from "@/lib/accents";
 
@@ -33,6 +35,7 @@ const icons: Record<IconName, typeof User> = {
   trophy: Trophy,
   mail: Mail,
   rocket: Rocket,
+  building: Building2,
 };
 
 /** Where on its string a card hangs: the string sags, so the card drops with it. */
@@ -149,33 +152,77 @@ function CardModal({ card, onClose }: { card: WallCard; onClose: () => void }) {
 }
 
 export default function Room() {
-  const [night, setNight] = useState(true);
+  const [lit, setLit] = useState(0.32);
+  const [touched, setTouched] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState<WallCard | null>(null);
+  const player = useRef<CalmPlayer | null>(null);
   const close = useCallback(() => setOpen(null), []);
 
+  const changeLit = useCallback((v: number) => {
+    setTouched(true);
+    setLit(v);
+  }, []);
+
+  const toggleRecord = useCallback(async () => {
+    if (!player.current) player.current = new CalmPlayer();
+    if (player.current.playing) {
+      player.current.stop();
+      player.current = null;
+      setPlaying(false);
+    } else {
+      await player.current.start();
+      setPlaying(player.current.playing);
+    }
+  }, []);
+
+  useEffect(() => () => player.current?.stop(), []);
+
   return (
-    <div className="room-wrap" data-mode={night ? "night" : "day"}>
+    <div className="room-wrap" style={{ "--lit": lit } as CSSProperties}>
       <div className="room">
         <div className="room-stage">
-          <RoomSvg part="full" className="room-scene" />
+          <RoomSvg
+            part="full"
+            className="room-scene"
+            lit={lit}
+            onLit={changeLit}
+            playing={playing}
+            onRecord={toggleRecord}
+            touched={touched}
+          />
           <div className="room-banner-box">
-            <RoomSvg part="desk" className="room-banner" />
+            <RoomSvg part="desk" className="room-banner" lit={lit} />
           </div>
 
           <header className="room-top">
-            <div>
+            <div className="room-id">
               <p className="room-name">Nethmini Rathnayake</p>
               <p className="room-sub">Software engineer intern · Full-stack &amp; AI</p>
             </div>
-            <button
-              type="button"
-              className="lamp-toggle"
-              aria-pressed={night}
-              onClick={() => setNight((v) => !v)}
-            >
-              {night ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-              {night ? "Daylight" : "Lamp on"}
-            </button>
+            <div className="room-tools">
+              <label className="light-ctl">
+                <Moon size={15} aria-hidden="true" />
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(lit * 100)}
+                  onChange={(e) => changeLit(Number(e.target.value) / 100)}
+                  aria-label="Room light, from dark to bright"
+                />
+                <Sun size={15} aria-hidden="true" />
+              </label>
+              <button
+                type="button"
+                className="rec-btn"
+                aria-pressed={playing}
+                onClick={toggleRecord}
+              >
+                <span className={playing ? "rec-dot spin-slow" : "rec-dot"} aria-hidden="true" />
+                {playing ? "Stop music" : "Play music"}
+              </button>
+            </div>
           </header>
 
           <p className="room-hint">Tap any card to open it</p>
@@ -196,22 +243,26 @@ export default function Room() {
                   } as CSSProperties
                 }
               >
-                <motion.button
-                  type="button"
-                  layoutId={`card-${card.id}`}
-                  className="wc-paper"
-                  style={{ borderRadius: 6 }}
-                  onClick={() => setOpen(card)}
-                  aria-label={`${card.title} — ${card.tag}. Open card`}
-                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                >
-                  <span className="wc-clip" aria-hidden="true" />
-                  <Face card={card} />
-                  <span className="wc-cap">
-                    <span className="wc-tag">{card.tag}</span>
-                    <span className="wc-title">{card.title}</span>
-                  </span>
-                </motion.button>
+                <div className="wc-gust">
+                  <div className="wc-sway">
+                    <motion.button
+                      type="button"
+                      layoutId={`card-${card.id}`}
+                      className="wc-paper"
+                      style={{ borderRadius: 6 }}
+                      onClick={() => setOpen(card)}
+                      aria-label={`${card.title} — ${card.tag}. Open card`}
+                      transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                    >
+                      <span className="wc-clip" aria-hidden="true" />
+                      <Face card={card} />
+                      <span className="wc-cap">
+                        <span className="wc-tag">{card.tag}</span>
+                        <span className="wc-title">{card.title}</span>
+                      </span>
+                    </motion.button>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

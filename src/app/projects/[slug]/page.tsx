@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <SiteShell current="/projects" accent={p.accent} accent2="blue">
       <section
         style={toneStyle(p.accent)}
-        className="soft grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]"
+        className="panel grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]"
       >
         <div>
           <Link

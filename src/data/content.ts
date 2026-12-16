@@ -8,7 +8,7 @@ export const profile = {
   location: "Colombo, Sri Lanka",
   email: "nethzrathnayake@gmail.com",
   phone: "+94 77 570 3702",
-  photo: "/photos/nethmini-office.jpg",
+  photo: "/photos/nethmini-coat.jpg",
   portrait: "/photos/nethmini-laptop.png",
   links: {
     github: "https://github.com/NethminiRathnayake-03",
@@ -146,7 +146,7 @@ export const hopingToLearn = [
   "Product research methods",
 ];
 
-export type Accent = "sage" | "clay" | "blue" | "mustard" | "plum";
+export type Accent = "sage" | "clay" | "blue" | "mustard" | "plum" | "pink";
 
 export type ProjectVideo = {
   label: string;
@@ -251,7 +251,10 @@ export const projects: Project[] = [
       "The platform covers five user roles, Google sign-in and an AI assistant, deployed with Docker Compose and Kubernetes.",
     ],
     cover: "/videos/swiftdrop-promo.jpg",
-    images: [],
+    images: Array.from({ length: 12 }, (_, i) => ({
+      src: `/photos/projects/swiftdrop/${String(i + 1).padStart(2, "0")}.jpg`,
+      alt: `SwiftDrop screenshot ${i + 1}`,
+    })),
     videos: [
       {
         label: "Promo",
@@ -286,7 +289,10 @@ export const projects: Project[] = [
       "Secure sign-in with lockout after five tries, one-click PDF reports, and 700+ automated tests across three apps on one shared codebase.",
     ],
     cover: "/videos/jogylink-promo.jpg",
-    images: [],
+    images: Array.from({ length: 12 }, (_, i) => ({
+      src: `/photos/projects/jogylink/${String(i + 1).padStart(2, "0")}.jpg`,
+      alt: `JogyLink screenshot ${i + 1}`,
+    })),
     videos: [
       {
         label: "Promo",
@@ -334,7 +340,14 @@ export const projects: Project[] = [
       src: `/photos/projects/vantage/${f}.png`,
       alt: `Vantage screenshot ${i + 1}`,
     })),
-    videos: [],
+    videos: [
+      {
+        label: "Demo",
+        src: "/videos/vantage-demo.mp4",
+        poster: "/videos/vantage-demo.jpg",
+        caption: "Browsing in 3D, placing a product in AR and recoloring it live before checkout.",
+      },
+    ],
     live: "https://frontend-kappa-sepia-51.vercel.app",
     repo: "https://github.com/NethminiRathnayake-03/Immersive-3D-Virtual-Marketplace",
   },
@@ -370,7 +383,14 @@ export const projects: Project[] = [
       src: `/photos/projects/lexaspeak/${f}.png`,
       alt: `LexaSpeakAI screenshot ${i + 1}`,
     })),
-    videos: [],
+    videos: [
+      {
+        label: "Demo",
+        src: "/videos/lexaspeak-demo.mp4",
+        poster: "/videos/lexaspeak-demo.jpg",
+        caption: "A walkthrough of the practice modes, AI feedback and the learning dashboard.",
+      },
+    ],
     live: "https://lexa-speak-ai.vercel.app",
     repo: "https://github.com/NethminiRathnayake-03/LexaSpeakAI",
   },
@@ -391,7 +411,7 @@ export const projects: Project[] = [
       "Diagnosed and fixed a short-circuit on the custom PCB that had disabled the Arduino board.",
       "Built a companion web app that talks to the device over MQTT through an ESP8266.",
     ],
-    cover: "/photos/projects/smart-abacus/hero.jpg",
+    cover: "/photos/projects/smart-abacus/06-product-clean.jpg",
     images: [
       "06-product-clean",
       "07-child-testing",
@@ -487,8 +507,8 @@ export const competitions: Competition[] = [
       "Smart Abacus uses Hall Effect sensors for bead counting, a web app over MQTT, and audio and LED feedback.",
       "School groups and fellow students tried it hands-on and watched the beads respond in real time.",
     ],
-    cover: "/photos/projects/fitexpo/fit-2.jpg",
-    gallery: [...fitExpoNew, ...fitExpoAbacus],
+    cover: "/photos/projects/smart-abacus/06-product-clean.jpg",
+    gallery: [fitExpoNew[1], ...fitExpoAbacus.slice(0, 2), ...fitExpoNew.filter((_, i) => i !== 1), ...fitExpoAbacus.slice(2)],
     relatedProject: "smart-abacus",
   },
   {
@@ -518,4 +538,106 @@ export const competitions: Competition[] = [
 export const awards = [
   "Dean's List awardee — Semester 2, Level 1, University of Moratuwa.",
   "Selected for FITExpo 2025 with Smart Abacus (AbacusGenius).",
+];
+
+export type Engagement = {
+  slug: string;
+  name: string;
+  kind: string;
+  period?: string;
+  accent: Accent;
+  blurb: string;
+  details: string[];
+  cover?: string;
+  gallery: { src: string; alt: string }[];
+  relatedProject?: string;
+};
+
+const ind = (org: string, items: [string, string][]) =>
+  items.map(([f, alt]) => ({ src: `/photos/industry/${org}/${f}.jpg`, alt }));
+
+export const engagements: Engagement[] = [
+  {
+    slug: "vitalhub",
+    name: "VitalHub Innovations Lab",
+    kind: "Industry collaboration · Industry Reconnaissance module",
+    period: "Six-month module · on-site visit in July 2025",
+    accent: "blue",
+    blurb:
+      "A six-month industry collaboration through the Industry Reconnaissance module, exploring healthcare technology, software development practices and company culture.",
+    details: [
+      "Visited the VitalHub Innovations Lab and met the team in person.",
+      "Briefed by the team in their boardroom, with online sessions running alongside the visit.",
+      "Explored healthcare technology, software development practices and company culture.",
+    ],
+    cover: "/photos/industry/vitalhub/group.jpg",
+    gallery: ind("vitalhub", [
+      ["group", "Group photo with the VitalHub team"],
+      ["signage", "VitalHub Innovations Lab signage"],
+      ["briefing", "Briefing in the VitalHub boardroom"],
+      ["team-selfie", "Team selfie at the VitalHub office"],
+      ["lounge", "VitalHub break area"],
+      ["table-tennis", "Table tennis at VitalHub"],
+      ["online-session", "Online session with the VitalHub team"],
+    ]),
+  },
+  {
+    slug: "sysco-labs",
+    name: "Sysco LABS Sri Lanka",
+    kind: "Industry interaction · Industry Visit 1.0",
+    period: "February 2025",
+    accent: "clay",
+    blurb:
+      "An industry visit for insights into engineering practices, workplace culture and teamwork at Sysco LABS Sri Lanka.",
+    details: [
+      "Joined Industry Visit 1.0 with fellow students from the Faculty of IT.",
+      "Sat in on the Sysco LABS overview session in their boardroom.",
+      "Learned how engineering teams work together day to day.",
+    ],
+    cover: "/photos/industry/sysco-labs/group-visit.jpg",
+    gallery: ind("sysco-labs", [
+      ["group-visit", "Industry Visit 1.0 group photo at Sysco LABS"],
+      ["overview-session", "Sysco LABS overview session"],
+      ["boardroom", "The Sysco LABS boardroom"],
+      ["selfie", "Selfie with fellow visitors at Sysco LABS"],
+      ["visitor-badge", "Sysco LABS visitor badge"],
+      ["mug", "Sysco LABS mug on the boardroom table"],
+    ]),
+  },
+  {
+    slug: "avantrio",
+    name: "Avantrio",
+    kind: "Industry corporate insights",
+    accent: "plum",
+    blurb:
+      "A corporate visit to learn about the startup journey and innovation, with time to talk to the team.",
+    details: [
+      "Met the Avantrio team and heard how the company grew from an idea.",
+      "Learned what innovation looks like inside a startup.",
+    ],
+    cover: "/photos/industry/avantrio/meeting.jpg",
+    gallery: ind("avantrio", [
+      ["meeting", "Meeting at the Avantrio office"],
+      ["gift", "Presenting a thank-you gift to the Avantrio team"],
+      ["lounge", "The Avantrio lounge"],
+      ["nook", "A quiet corner at Avantrio"],
+    ]),
+  },
+  {
+    slug: "dart-global",
+    name: "Dart Global Logistics Inc.",
+    kind: "Client collaboration · Performance management system",
+    period: "2026",
+    accent: "sage",
+    blurb:
+      "Working with a real aviation and logistics client across 25 countries to build their employee performance management system.",
+    details: [
+      "Team of 5 delivering the system for the client.",
+      "Owned the Global Template Management module end to end.",
+      "Configured 40+ real templates with 400+ assignment rules from client data.",
+    ],
+    cover: "/photos/projects/pms/01-hq-dashboard.png",
+    gallery: [],
+    relatedProject: "dart-global-pms",
+  },
 ];

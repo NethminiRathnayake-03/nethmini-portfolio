@@ -10,7 +10,7 @@ const order: Accent[] = ["blue", "sage", "mustard", "clay", "plum"];
 export default function SkillsPage() {
   return (
     <SiteShell current="/skills" accent="sage" accent2="mustard">
-      <section className="soft soft-white p-7 sm:p-10">
+      <section style={toneStyle("sage")} className="panel p-7 text-center sm:p-10">
         <h1 className="font-display text-4xl sm:text-5xl">Key skills</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">
           What I use day to day, grouped by the kind of work it supports.
@@ -23,7 +23,7 @@ export default function SkillsPage() {
             key={s.id}
             id={s.id}
             style={toneStyle(order[i % order.length])}
-            className="soft scroll-mt-24 p-7"
+            className="panel scroll-mt-24 p-7"
           >
             <h2 className="font-display text-2xl">{s.group}</h2>
             <p className="mt-2 text-ink/75">{s.blurb}</p>
@@ -37,7 +37,7 @@ export default function SkillsPage() {
           </section>
         ))}
 
-        <section style={toneStyle("plum")} className="soft p-7">
+        <section style={toneStyle("plum")} className="panel p-7">
           <h2 className="font-display text-2xl">Next on my list</h2>
           <p className="mt-2 text-ink/75">Where I want to grow beyond the code.</p>
           <ul className="mt-5 flex flex-wrap gap-2">

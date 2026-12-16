@@ -27,7 +27,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
     <SiteShell current="/competitions" accent={c.accent} accent2="blue">
       <section
         style={toneStyle(c.accent)}
-        className="soft grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]"
+        className="panel grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]"
       >
         <div>
           <Link
@@ -81,7 +81,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
         <section className="mt-8">
           <h2 className="font-display text-3xl">Photos from the exhibition</h2>
           <div className="mt-4">
-            <Gallery images={c.gallery} columns="sm:grid-cols-3 lg:grid-cols-4" />
+            <Gallery images={c.gallery} />
           </div>
         </section>
       )}

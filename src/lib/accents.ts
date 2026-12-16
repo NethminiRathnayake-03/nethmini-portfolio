@@ -7,6 +7,7 @@ export const accents: Record<Accent, { solid: string; tint: string; deep: string
   blue: { solid: "#5c7c96", tint: "#d4e3ef", deep: "#27425a" },
   mustard: { solid: "#c9a63a", tint: "#f5e8b4", deep: "#5e4a08" },
   plum: { solid: "#8a6a8f", tint: "#e8d8ec", deep: "#4a2f4f" },
+  pink: { solid: "#d9648f", tint: "#f7c5d8", deep: "#7a1f48" },
 };
 
 import type { CSSProperties } from "react";
