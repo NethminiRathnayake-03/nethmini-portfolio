@@ -7,16 +7,12 @@ import "@fontsource/space-grotesk/300.css";
 import "@fontsource/space-grotesk/400.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/700.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Nethmini Rathnayake — Full-Stack & Systems Engineer",
+  title: "Nethmini Rathnayake — Software Engineer Intern · Full-Stack & AI",
   description:
-    "IT undergraduate building production full-stack platforms, real-time systems, and embedded hardware. Portfolio of Nethmini Rathnayake.",
+    "Portfolio of Nethmini Rathnayake: full-stack platforms, real-time systems and embedded hardware, laid out as a study room you can explore.",
 };
 
 export default function RootLayout({
@@ -26,11 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-bg text-ink">
-        <Nav />
-        {children}
-        <Footer />
-      </body>
+      <body className="antialiased bg-bg text-ink">{children}</body>
     </html>
   );
 }

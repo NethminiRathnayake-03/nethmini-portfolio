@@ -1,11 +1,15 @@
 export const profile = {
   name: "Nethmini Rathnayake",
-  role: "Full-Stack & Systems Engineer",
+  role: "Software Engineer Intern · Full-Stack & AI",
   tagline:
-    "I build production software end to end — from database schema to live infrastructure — and when the system is physical, from circuit to code.",
+    "I turn real problems into software people actually use — from database schema to live infrastructure, and from circuit to code when the system is physical.",
+  summary:
+    "Curious by nature and driven by the satisfaction of seeing an idea go live, I'm an IT & Management undergraduate at the University of Moratuwa. I love turning real problems into software that people genuinely use. Collaborative and always learning, I'm eager to join a team where I can grow, contribute and go beyond what is expected.",
   location: "Colombo, Sri Lanka",
   email: "nethzrathnayake@gmail.com",
   phone: "+94 77 570 3702",
+  photo: "/photos/nethmini-office.jpg",
+  portrait: "/photos/nethmini-laptop.png",
   links: {
     github: "https://github.com/NethminiRathnayake-03",
     linkedin: "https://linkedin.com/in/nethmini-rathnayake-31934b34b",
@@ -15,252 +19,503 @@ export const profile = {
 export const education = [
   {
     school: "University of Moratuwa",
-    detail: "B.Sc. (Hons) in Information Technology & Management — Faculty of Information Technology",
-    period: "Mar 2024 – Present",
-    note: "GPA 3.67 / 4.00 through Semester 3 · Completed 2nd Year",
-  },
-  {
-    school: "National Institute of Business Management (NIBM)",
-    detail: "Computer Science",
-    period: "Mar 2023 – Jul 2023",
-  },
-  {
-    school: "British Council",
-    detail: "English Language & Public Speaking",
-    period: "Apr 2023 – Aug 2023",
+    detail: "B.Sc. (Hons) in Information Technology and Management",
+    period: "2024 – Present",
+    note: "CGPA 3.67 / 4.00 · Dean's List awardee (Semester 2)",
   },
   {
     school: "G.C.E. Advanced Level",
-    detail: "Physical Science Stream — Combined Mathematics, Physics, Chemistry",
+    detail: "Physical Science stream — Combined Mathematics, Physics, Chemistry",
   },
 ];
 
-export const skills = [
+export const experience = [
   {
+    role: "Software Development Intern",
+    org: "Auspify Technologies (Remote)",
+    period: "Sep 2026 – Oct 2026",
+    note: "Completed assigned technical tasks, research and project activities within set deadlines.",
+  },
+];
+
+export const industry = [
+  {
+    org: "VitalHub Innovations Lab",
+    note: "Six-month industry collaboration (Industry Reconnaissance module): healthcare technology, software practices and company culture.",
+  },
+  {
+    org: "Sysco LABS Sri Lanka",
+    note: "Industry interaction on engineering practices, workplace culture and teamwork.",
+  },
+  {
+    org: "Avantrio",
+    note: "Corporate insights into the startup journey and innovation.",
+  },
+];
+
+export const certifications = [
+  "Computer Science — NIBM, 2023",
+  "Python for Beginners — Faculty of IT, University of Moratuwa, 2024",
+  "English Language & Public Speaking — British Council, 2023",
+  "Web Design for Beginners — Faculty of IT, University of Moratuwa, 2024",
+];
+
+export const activities = [
+  "Member, Rotaract Club and Leo Club; former member, AIESEC",
+  "School swimming team; selected for the University swimming team",
+  "Technical write-ups on architecture, trade-offs and debugging",
+];
+
+export const interests = [
+  "AI/ML engineering",
+  "Software engineering",
+  "IoT & embedded systems",
+  "Full-stack development",
+  "Backend development",
+  "Frontend development",
+  "QA engineering",
+];
+
+export type SkillGroup = {
+  id: string;
+  group: string;
+  blurb: string;
+  items: string[];
+};
+
+export const skills: SkillGroup[] = [
+  {
+    id: "languages",
     group: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "PHP", "Java", "C", "SQL"],
+    blurb: "The languages I reach for across web, backend and embedded work.",
+    items: ["Python", "Java", "JavaScript", "TypeScript", "SQL", "PHP", "C"],
   },
   {
-    group: "Web & Backend",
+    id: "web",
+    group: "Web & frameworks",
+    blurb: "Full-stack web with secure, real-time APIs.",
     items: [
-      "Flask",
-      "Next.js",
       "React",
+      "Next.js",
       "Node.js",
+      "Express.js",
+      "Flask",
+      "Spring Boot",
+      "Spring Security",
+      "WebSocket / STOMP",
+      "Tailwind CSS",
       "REST APIs",
-      "Supabase (PostgreSQL)",
-      "MySQL",
-      "APScheduler",
+      "JWT",
     ],
   },
   {
-    group: "Mobile",
+    id: "databases",
+    group: "Databases",
+    blurb: "Schema design first, then access rules that hold up in production.",
+    items: ["PostgreSQL", "Supabase (Row-Level Security)", "Neon", "MySQL"],
+  },
+  {
+    id: "tools",
+    group: "Tools & platforms",
+    blurb: "Shipping, testing and running what I build.",
     items: [
-      "Shipping Next.js/React platforms as installable Android & iOS apps",
-      "Mobile-first responsive UI",
+      "Docker",
+      "Kubernetes",
+      "Git",
+      "GitHub Actions",
+      "Nginx",
+      "RabbitMQ",
+      "Vercel",
+      "Railway",
+      "JUnit 5",
+      "Vitest",
     ],
   },
   {
-    group: "Enterprise Application Development",
-    items: [
-      "Role-based, multi-tenant systems with hierarchical access control (5–6 level org structures)",
-      "Configurable workflow / management systems",
-      "Appraisal-cycle automation for a real external client",
-    ],
-  },
-  {
-    group: "Embedded & Hardware",
-    items: ["Arduino Mega", "Custom PCB design (EasyEDA/JLC)", "Circuit debugging"],
-  },
-  {
-    group: "Tools & Practice",
-    items: [
-      "Git/GitHub",
-      "Agile Scrum",
-      "System & database design",
-      "Vercel / Railway / InfinityFree deployment",
-      "Structured debugging",
-    ],
+    id: "embedded",
+    group: "Embedded",
+    blurb: "Circuits and sensors, down to debugging the PCB.",
+    items: ["Arduino Mega", "Sensor circuits", "PCB debugging"],
   },
 ];
 
-type Project = {
+export const hopingToLearn = [
+  "Consumer solutions design",
+  "Product management",
+  "Consumer psychology",
+  "Product research methods",
+];
+
+export type Accent = "sage" | "clay" | "blue" | "mustard" | "plum";
+
+export type ProjectVideo = {
+  label: string;
+  src: string;
+  poster: string;
+  caption: string;
+  /** width / height of the encoded file; defaults to 16 / 9 */
+  ratio?: string;
+};
+
+export type Project = {
+  slug: string;
   year: string;
   name: string;
+  short: string;
   role: string;
   type: string;
-  stack: string;
+  accent: Accent;
+  stack: string[];
   description: string;
   highlights: string[];
-  images?: { src: string; position?: "top" | "center" | "bottom" }[];
+  cover: string;
+  images: { src: string; alt: string }[];
+  videos: ProjectVideo[];
   live?: string;
   repo?: string;
+  note?: string;
 };
 
 export const projects: Project[] = [
   {
+    slug: "dart-global-pms",
     year: "2026",
     name: "Digital Employee Performance Management System",
-    role: "HQ Admin Template Management — Software Development Project (IS2901)",
+    short: "Dart Global PMS",
+    role: "Global Template Management module",
     type: "Team of 5 · Client: Dart Global Logistics Inc.",
-    stack: "Python Flask · Next.js · TypeScript · Supabase (PostgreSQL) · APScheduler",
-    images: [
-      { src: "/photos/projects/pms/01-hq-dashboard.png" },
-      { src: "/photos/projects/pms/02-template-management.png" },
-      { src: "/photos/projects/pms/03-my-team.png" },
-      { src: "/photos/projects/pms/04-appraisal-cycle.png" },
-      { src: "/photos/projects/pms/05-login.png" },
-      { src: "/photos/projects/pms/06-my-performance.png" },
-      { src: "/photos/projects/pms/07-potential-assessment.png" },
-      { src: "/photos/projects/pms/08-evaluate-team-member.png" },
-      { src: "/photos/projects/pms/09-dashboard-map.png" },
-    ],
+    accent: "blue",
+    stack: ["Python (Flask)", "Next.js", "TypeScript", "Supabase (PostgreSQL)", "APScheduler"],
     description:
-      "A role-based performance management system for a 25-country aviation and logistics client, spanning a 5-tier role hierarchy from Global Admin to Sub-Department Admin.",
+      "A role-based performance management system for a 25-country aviation and logistics client, supporting a 6-tier hierarchy from Global Admin to Employee.",
     highlights: [
-      "Designed and built the HQ Admin Template Management module end to end — creation, editing, assignment, freeze management, and variants applied worldwide",
-      "Built the Template Dashboard with multi-dimensional filtering, a live appraisal-cycle timeline, and real-time freeze-state indicators across a 6-level hierarchy",
-      "Flask REST endpoints for template CRUD, variant management, freeze/unfreeze exceptions, and cycle rollover with role-based access control",
-      "Designed the core schema and configured 40+ real performance templates with 400+ assignment rules from client data",
+      "Designed and built the Global Template Management module end to end: creation, assignment, freeze management, history and variants.",
+      "Real-time filtering dashboard with a live appraisal-cycle timeline and freeze-state indicators across the hierarchy.",
+      "Appraisal cycle management with automated deadline notifications.",
+      "Designed the core database schema and configured 40+ real templates with 400+ assignment rules from client data.",
+    ],
+    cover: "/photos/projects/pms/01-hq-dashboard.png",
+    images: [
+      "01-hq-dashboard",
+      "02-template-management",
+      "03-my-team",
+      "04-appraisal-cycle",
+      "05-login",
+      "06-my-performance",
+      "07-potential-assessment",
+      "08-evaluate-team-member",
+      "09-dashboard-map",
+    ].map((f, i) => ({
+      src: `/photos/projects/pms/${f}.png`,
+      alt: `Dart Global PMS screenshot ${i + 1}`,
+    })),
+    videos: [
+      {
+        label: "Demo",
+        src: "/videos/dartglobal-demo.mp4",
+        poster: "/videos/dartglobal-demo.jpg",
+        ratio: "1280 / 606",
+        caption:
+          "Walkthrough of template creation, assignment, the team view and performance reports.",
+      },
     ],
     repo: "https://github.com/madhusiva19/pms",
+    note: "Client system — live access is restricted, so the demo video shows it running.",
   },
   {
+    slug: "swiftdrop",
     year: "2026",
-    name: "LexaSpeakAI",
-    role: "Production AI English Coaching Platform",
-    type: "Individual project",
-    stack: "Next.js 14 · TypeScript · Express.js · Supabase · Gemini + Claude API · Tailwind · Framer Motion",
-    images: [
-      { src: "/photos/projects/lexaspeak/01-dashboard.png" },
-      { src: "/photos/projects/lexaspeak/02-write.png" },
-      { src: "/photos/projects/lexaspeak/03-conversations.png" },
-      { src: "/photos/projects/lexaspeak/04-conversation-chat.png" },
-      { src: "/photos/projects/lexaspeak/05-vocabulary.png" },
-      { src: "/photos/projects/lexaspeak/06-write-feedback.png" },
-      { src: "/photos/projects/lexaspeak/07-listen.png" },
-      { src: "/photos/projects/lexaspeak/08-summary.png" },
-      { src: "/photos/projects/lexaspeak/09-speak-feedback.png" },
+    name: "SwiftDrop",
+    short: "SwiftDrop",
+    role: "Live Tracking & Status Updating module",
+    type: "Team of 10 · Courier booking & live parcel tracking",
+    accent: "clay",
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "RabbitMQ",
+      "WebSocket / STOMP",
+      "Docker",
+      "Kubernetes",
     ],
     description:
-      "A production full-stack platform shipped as two independently deployed services, sharing a Row-Level-Security-secured Supabase database with server-side JWT auth.",
+      "A courier platform where customers book a parcel in seconds and watch every status change live. I owned the tracking module: the parcel lifecycle, live updates and the public tracking page.",
     highlights: [
-      "Multi-provider LLM chain (Gemini → Claude → rule-based fallback) for real-time grammar correction and AI-graded assessments, degrading gracefully under API failures",
-      "Real-time conversation practice: Free Chat and 10 scenario-based Roleplays with live contextual corrections",
-      "CEFR-aligned 5-level × 10-lesson path across 8 practice modes, with AI-graded advancement tests",
-      "Audio practice via four accent- and gender-matched AI coaches using the Web Speech API",
-      "Direct/group messaging with accept-based requests and role-based team chat, authorized through PostgreSQL RLS",
-      "Resolved SSR hydration mismatches, cross-service CORS, and API quota exhaustion via dual-key rotation; shipped installable Android/iOS builds",
+      "Owned the parcel status lifecycle: Created → Picked Up → In Transit → Out for Delivery → Delivered / Failed, with enforced transition rules and a full status history.",
+      "Published status events to RabbitMQ and pushed live updates over WebSocket/STOMP to tracking pages, courier details and the route map.",
+      "Built a public tracking API that hides personal data, plus a mobile-friendly React tracking page with a live timeline.",
+      "Tested status rules, privacy and WebSocket security with 49 automated tests (96.8% instruction coverage).",
+      "The platform covers five user roles, Google sign-in and an AI assistant, deployed with Docker Compose and Kubernetes.",
     ],
-    live: "https://lexa-speak-ai.vercel.app",
-    repo: "https://github.com/NethminiRathnayake-03/LexaSpeakAI",
+    cover: "/videos/swiftdrop-promo.jpg",
+    images: [],
+    videos: [
+      {
+        label: "Promo",
+        src: "/videos/swiftdrop-promo.mp4",
+        poster: "/videos/swiftdrop-promo.jpg",
+        caption: "A 50-second look at booking, live tracking and the privacy-first public link.",
+      },
+      {
+        label: "Demo",
+        src: "/videos/swiftdrop-demo.mp4",
+        poster: "/videos/swiftdrop-demo.jpg",
+        caption: "Project walkthrough, with my live tracking module in action.",
+      },
+    ],
   },
   {
+    slug: "jogylink",
+    year: "2026",
+    name: "JogyLink — Jogy Sweets",
+    short: "JogyLink",
+    role: "Business management system for Jogy Products, Hikkaduwa",
+    type: "Business project · website, admin panel and van POS",
+    accent: "mustard",
+    stack: ["Next.js", "NestJS", "PostgreSQL"],
+    description:
+      "One system to run a sweets business: stock, expiry dates, prices, credit and orders, moving the day-to-day from paper notebooks and phone calls onto a single screen.",
+    highlights: [
+      "Three kinds of users, three doors in: the owner's admin website, a worker POS app on the van, and a public customer website.",
+      "First-expiry-first-out stock: every batch is tracked and the oldest stock is always sold first.",
+      "Set the wholesale price once and the website price follows automatically through a markup rule that can never undercut a shop.",
+      "The POS keeps working offline and never loses or doubles a sale when it reconnects.",
+      "Secure sign-in with lockout after five tries, one-click PDF reports, and 700+ automated tests across three apps on one shared codebase.",
+    ],
+    cover: "/videos/jogylink-promo.jpg",
+    images: [],
+    videos: [
+      {
+        label: "Promo",
+        src: "/videos/jogylink-promo.mp4",
+        poster: "/videos/jogylink-promo.jpg",
+        caption: "From notebooks to one system, in six short steps.",
+      },
+      {
+        label: "Demo",
+        src: "/videos/jogylink-demo.mp4",
+        poster: "/videos/jogylink-demo.jpg",
+        ratio: "1280 / 618",
+        caption: "A scroll through the admin website, the expiry simulator and the pricing rule.",
+      },
+    ],
+  },
+  {
+    slug: "vantage",
     year: "2026",
     name: "Vantage",
-    role: "Immersive 3D Shopping Platform",
+    short: "Vantage 3D",
+    role: "Immersive 3D shopping platform",
     type: "Individual project",
-    stack: "Next.js · React · TypeScript · Tailwind · Framer Motion · Flask · PostgreSQL (Neon)",
-    images: [
-      { src: "/photos/projects/vantage/01-home.png" },
-      { src: "/photos/projects/vantage/02-shop.png" },
-      { src: "/photos/projects/vantage/03-product.png" },
-      { src: "/photos/projects/vantage/04-cart.png" },
-      { src: "/photos/projects/vantage/05-orders.png" },
-      { src: "/photos/projects/vantage/06-color-config.png" },
-      { src: "/photos/projects/vantage/07-ar-view.png" },
-      { src: "/photos/projects/vantage/08-onboarding.png" },
-    ],
+    accent: "plum",
+    stack: ["Next.js", "TypeScript", "Flask", "PostgreSQL (Neon)", "Framer Motion", "model-viewer"],
     description:
-      "A full-stack 3D e-commerce platform where customers view products in real-time 3D, place them in AR through the phone camera, and recolor them live before buying.",
+      "A full-stack 3D e-commerce platform where customers view products in 3D, place them in AR through their phone camera, and recolor them live before purchase.",
     highlights: [
-      "Full e-commerce flow — session auth, cart, checkout, order history — on Flask REST APIs backed by PostgreSQL",
-      "Motion-driven UI: custom cursor, scroll-triggered animation, magnetic buttons, animated page transitions",
-      "Real-time 3D rendering and AR placement via Google's model-viewer, with live material/color editing",
-      "Deployed end-to-end on Vercel + Neon, resolving cross-domain auth and CORS in production",
+      "Complete purchase flow (session auth, cart, checkout, order history) on Flask REST APIs backed by PostgreSQL.",
+      "Motion-driven, immersive UI with Next.js and Framer Motion: custom cursor, scroll-triggered animation, animated page transitions.",
+      "Real-time 3D rendering and AR placement through Google's model-viewer, with live material and color editing.",
+      "Deployed on Vercel and Neon, resolving cross-domain authentication and CORS in production.",
     ],
+    cover: "/photos/projects/vantage/hero.png",
+    images: [
+      "01-home",
+      "02-shop",
+      "03-product",
+      "04-cart",
+      "05-orders",
+      "06-color-config",
+      "07-ar-view",
+      "08-onboarding",
+    ].map((f, i) => ({
+      src: `/photos/projects/vantage/${f}.png`,
+      alt: `Vantage screenshot ${i + 1}`,
+    })),
+    videos: [],
     live: "https://frontend-kappa-sepia-51.vercel.app",
     repo: "https://github.com/NethminiRathnayake-03/Immersive-3D-Virtual-Marketplace",
   },
   {
-    year: "2025",
-    name: "Smart Abacus (AbacusGenius)",
-    role: "Microcontroller-Based ICT Project (IS1901)",
-    type: "Team of 5 · Selected for FITExpo 2025",
-    stack: "Arduino Mega · Hall Effect sensors · ESP8266 · DFPlayer Mini · HTML/CSS/JS/MQTT",
-    images: [
-      { src: "/photos/projects/smart-abacus/06-product-clean.jpg", position: "center" },
-      { src: "/photos/projects/smart-abacus/07-child-testing.jpg", position: "center" },
-      { src: "/photos/projects/smart-abacus/03-presenting-1.jpg", position: "center" },
-      { src: "/photos/projects/smart-abacus/01-product.jpg", position: "center" },
-      { src: "/photos/projects/smart-abacus/02-presenter-badge.jpg", position: "center" },
-      { src: "/photos/projects/smart-abacus/04-presenting-2.jpg", position: "center" },
-    ],
+    slug: "lexaspeakai",
+    year: "2026",
+    name: "LexaSpeakAI",
+    short: "LexaSpeakAI",
+    role: "Production AI English coaching platform",
+    type: "Individual project",
+    accent: "sage",
+    stack: ["Next.js", "TypeScript", "Express.js", "Supabase (PostgreSQL)", "Gemini API", "Claude API", "Tailwind CSS"],
     description:
-      "An interactive electric abacus pairing physical bead movement with real-time digital feedback for teaching arithmetic to children.",
+      "A production AI coaching platform shipped as two independently deployed services that share one Supabase database secured with Row-Level Security and JWT authentication.",
     highlights: [
-      "Designed a Hall Effect sensor-based bead-counting mechanism, replacing an unreliable magnet/iron-ball design",
-      "Owned the audio-visual/control subsystem end to end: DFPlayer Mini audio, LED feedback, and button input",
-      "Diagnosed and fixed a short-circuit fault on the custom PCB that had disabled the Arduino board",
-      "Built a companion web app communicating with the device over MQTT via ESP8266",
+      "Multi-provider LLM chain (Gemini → Claude → rule-based fallback) for real-time grammar correction and AI-graded assessments that degrades gracefully when an API fails.",
+      "CEFR-aligned 5-level curriculum across 8 practice modes, with AI roleplay and audio coaching.",
+      "Next.js on Vercel and an Express.js API on Railway, with CORS, SSR hydration and API quota exhaustion resolved in production.",
+      "Direct and group messaging authorized through PostgreSQL Row-Level Security.",
     ],
+    cover: "/photos/projects/lexaspeak/01-dashboard.png",
+    images: [
+      "01-dashboard",
+      "02-write",
+      "03-conversations",
+      "04-conversation-chat",
+      "05-vocabulary",
+      "06-write-feedback",
+      "07-listen",
+      "08-summary",
+      "09-speak-feedback",
+    ].map((f, i) => ({
+      src: `/photos/projects/lexaspeak/${f}.png`,
+      alt: `LexaSpeakAI screenshot ${i + 1}`,
+    })),
+    videos: [],
+    live: "https://lexa-speak-ai.vercel.app",
+    repo: "https://github.com/NethminiRathnayake-03/LexaSpeakAI",
   },
   {
+    slug: "smart-abacus",
+    year: "2025",
+    name: "Smart Abacus (AbacusGenius)",
+    short: "Smart Abacus",
+    role: "Microcontroller-based project (IS1901)",
+    type: "Team of 5 · Selected for FITExpo 2025",
+    accent: "clay",
+    stack: ["Arduino Mega", "Hall Effect sensors", "ESP8266", "DFPlayer Mini", "HTML/CSS/JS", "MQTT"],
+    description:
+      "An electric abacus that pairs physical bead movement with real-time digital feedback to teach children arithmetic, with a companion web app.",
+    highlights: [
+      "Designed a Hall Effect sensor bead-counting mechanism, replacing an unreliable magnet and iron-ball design.",
+      "Owned the audio-visual and control subsystem: DFPlayer Mini audio, LED feedback and button input.",
+      "Diagnosed and fixed a short-circuit on the custom PCB that had disabled the Arduino board.",
+      "Built a companion web app that talks to the device over MQTT through an ESP8266.",
+    ],
+    cover: "/photos/projects/smart-abacus/hero.jpg",
+    images: [
+      "06-product-clean",
+      "07-child-testing",
+      "03-presenting-1",
+      "01-product",
+      "02-presenter-badge",
+      "04-presenting-2",
+    ].map((f, i) => ({
+      src: `/photos/projects/smart-abacus/${f}.jpg`,
+      alt: `Smart Abacus photo ${i + 1}`,
+    })),
+    videos: [],
+  },
+  {
+    slug: "inkwell",
     year: "2026",
     name: "Inkwell",
-    role: "Personal Full-Stack Blogging Platform",
+    short: "Inkwell",
+    role: "Personal full-stack blogging platform",
     type: "Individual project",
-    stack: "PHP · MySQL · HTML/CSS/JS",
-    images: [
-      { src: "/photos/projects/inkwell/01-home.png" },
-      { src: "/photos/projects/inkwell/02-new-story.png" },
-      { src: "/photos/projects/inkwell/03-edit-story.png" },
-      { src: "/photos/projects/inkwell/04-stories.png" },
-      { src: "/photos/projects/inkwell/05-story-view.png" },
-      { src: "/photos/projects/inkwell/06-story-detail.png" },
-      { src: "/photos/projects/inkwell/07-comments.png" },
-    ],
+    accent: "plum",
+    stack: ["PHP", "MySQL", "HTML/CSS/JS"],
     description:
-      "A full-stack blogging platform with auth and full CRUD, followed by a full security, feature, and UI overhaul post-launch.",
+      "A blogging platform with auth and full CRUD, followed by a complete security, feature and UI overhaul after launch.",
     highlights: [
-      "Hardened against stored XSS, moved destructive actions to CSRF-protected POST, added rate-limited login attempts",
-      "Comments/likes with AJAX, cover-image uploads, categories/tags, paginated search, redesigned dark-mode UI",
-      "Upgrade-safe SQL migrations that preserved existing user data",
-      "Managed live infrastructure end to end — port conflicts, expired hosting, database migration",
+      "Hardened against stored XSS, moved destructive actions to CSRF-protected POST and added rate-limited logins.",
+      "Comments and likes over AJAX, cover-image uploads, categories and tags, paginated search, and a redesigned dark-mode UI.",
+      "Upgrade-safe SQL migrations that preserved existing user data.",
+      "Managed live infrastructure end to end: port conflicts, expired hosting and database migration.",
     ],
+    cover: "/photos/projects/inkwell/hero.png",
+    images: [
+      "01-home",
+      "02-new-story",
+      "03-edit-story",
+      "04-stories",
+      "05-story-view",
+      "06-story-detail",
+      "07-comments",
+    ].map((f, i) => ({
+      src: `/photos/projects/inkwell/${f}.png`,
+      alt: `Inkwell screenshot ${i + 1}`,
+    })),
+    videos: [],
     live: "https://nethzblog.42web.io",
     repo: "https://github.com/NethminiRathnayake-03/InkWell",
   },
 ];
 
-export const extracurricular = [
-  "SPARK Competition — Department of Electronic and Telecommunication Engineering, University of Moratuwa",
-  "CodeRush Competition — University of Moratuwa",
-  "Technical write-ups on architecture, trade-offs, and debugging",
-  "Member, Rotaract Club",
-  "Member, Leo Club",
-  "Active Member of the School Swimming Team; Selected for the University Swimming Team",
+export type Competition = {
+  slug: string;
+  name: string;
+  short: string;
+  status: string;
+  organizer: string;
+  accent: Accent;
+  blurb: string;
+  details: string[];
+  cover?: string;
+  gallery: { src: string; alt: string }[];
+  relatedProject?: string;
+};
+
+const fitExpoNew = [1, 2, 3, 4].map((n) => ({
+  src: `/photos/projects/fitexpo/fit-${n}.jpg`,
+  alt: `FIT Expo 2025 photo ${n}`,
+}));
+const fitExpoAbacus = [
+  "06-product-clean",
+  "01-product",
+  "03-presenting-1",
+  "04-presenting-2",
+  "05-child-testing",
+  "07-child-testing",
+  "02-presenter-badge",
+].map((f) => ({
+  src: `/photos/projects/smart-abacus/${f}.jpg`,
+  alt: "Smart Abacus at FIT Expo 2025",
+}));
+
+export const competitions: Competition[] = [
+  {
+    slug: "fit-expo-2025",
+    name: "FITExpo 2025",
+    short: "FIT Expo 2025",
+    status: "Selected exhibitor",
+    organizer: "Faculty of Information Technology, University of Moratuwa",
+    accent: "clay",
+    blurb:
+      "Selected to exhibit Smart Abacus (AbacusGenius), an electric abacus that teaches children arithmetic with real-time feedback.",
+    details: [
+      "Exhibited on Day 1 (28 August 2025), Batch 23, at the Faculty of IT exhibition.",
+      "Smart Abacus uses Hall Effect sensors for bead counting, a web app over MQTT, and audio and LED feedback.",
+      "School groups and fellow students tried it hands-on and watched the beads respond in real time.",
+    ],
+    cover: "/photos/projects/fitexpo/fit-2.jpg",
+    gallery: [...fitExpoNew, ...fitExpoAbacus],
+    relatedProject: "smart-abacus",
+  },
+  {
+    slug: "spark",
+    name: "SPARK",
+    short: "SPARK",
+    status: "Participant",
+    organizer: "Department of Electronic & Telecommunication Engineering, University of Moratuwa",
+    accent: "blue",
+    blurb: "Took part in SPARK, the competition run by the Department of Electronic & Telecommunication Engineering.",
+    details: ["Participant, University of Moratuwa."],
+    gallery: [],
+  },
+  {
+    slug: "coderush",
+    name: "CodeRush",
+    short: "CodeRush",
+    status: "Participant",
+    organizer: "INTECS, Faculty of Information Technology, University of Moratuwa",
+    accent: "sage",
+    blurb: "Took part in CodeRush, the coding competition organized by INTECS at the Faculty of IT.",
+    details: ["Participant, University of Moratuwa."],
+    gallery: [],
+  },
 ];
 
-export const interests = [
-  "Software engineering",
-  "Full-stack development",
-  "UI/UX design",
-  "Backend development",
-  "Mobile app development",
-  "Enterprise development",
-  "Quality assurance",
-  "Business analysis",
-  "Project management",
-  "Embedded/IoT systems",
-  "Educational technology",
-];
-
-export const hopingToLearn = [
-  "Consumer solutions design",
-  "Creativity",
-  "Consumer psychology",
-  "Product management",
-  "Marketing management",
-  "Product research methods",
+export const awards = [
+  "Dean's List awardee — Semester 2, Level 1, University of Moratuwa.",
+  "Selected for FITExpo 2025 with Smart Abacus (AbacusGenius).",
 ];

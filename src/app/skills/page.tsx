@@ -1,37 +1,54 @@
-import { skills } from "@/data/content";
+import SiteShell from "@/components/SiteShell";
+import { hopingToLearn, skills } from "@/data/content";
+import { toneStyle } from "@/lib/accents";
+import type { Accent } from "@/data/content";
 
-const accents = ["#b5793e", "#6f8f6a", "#5c7c96", "#8a6a8f", "#b89a3e"];
+export const metadata = { title: "Key skills — Nethmini Rathnayake" };
+
+const order: Accent[] = ["blue", "sage", "mustard", "clay", "plum"];
 
 export default function SkillsPage() {
   return (
-    <main className="relative z-10 flex min-h-screen flex-col justify-center px-6 pl-10 py-32 md:px-24 md:pl-24">
-      <h1 className="font-display text-4xl text-ink md:text-6xl">Stack</h1>
-      <p className="mt-4 max-w-sm text-sm text-muted">
-        What I reach for, grouped by where it sits in a system.
-      </p>
+    <SiteShell current="/skills" accent="sage" accent2="mustard">
+      <section className="soft soft-white p-7 sm:p-10">
+        <h1 className="font-display text-4xl sm:text-5xl">Key skills</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">
+          What I use day to day, grouped by the kind of work it supports.
+        </p>
+      </section>
 
-      <div className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((group, i) => {
-          const color = accents[i % accents.length];
-          return (
-            <div key={group.group} className="border-t-2 pt-4" style={{ borderColor: color }}>
-              <p className="mb-4 font-mono text-xs" style={{ color }}>
-                {group.group}
-              </p>
-              <ul className="space-y-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="border-l border-surface-2 pl-3 text-sm text-ink/90"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
+        {skills.map((s, i) => (
+          <section
+            key={s.id}
+            id={s.id}
+            style={toneStyle(order[i % order.length])}
+            className="soft scroll-mt-24 p-7"
+          >
+            <h2 className="font-display text-2xl">{s.group}</h2>
+            <p className="mt-2 text-ink/75">{s.blurb}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {s.items.map((it) => (
+                <li key={it} className="rounded-full bg-white/75 px-3 py-1.5 text-sm text-ink/85">
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <section style={toneStyle("plum")} className="soft p-7">
+          <h2 className="font-display text-2xl">Next on my list</h2>
+          <p className="mt-2 text-ink/75">Where I want to grow beyond the code.</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {hopingToLearn.map((it) => (
+              <li key={it} className="rounded-full bg-white/75 px-3 py-1.5 text-sm text-ink/85">
+                {it}
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </main>
+    </SiteShell>
   );
 }
