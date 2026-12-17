@@ -46,6 +46,7 @@ export const strings = [
   { id: "b", x1: 1, x2: 99, y0: 21.9, sag: 1.0 },
   { id: "cl", x1: 1, x2: 36, y0: 38.8, sag: 1.0 },
   { id: "cr", x1: 66, x2: 99, y0: 38.8, sag: 1.0 },
+  { id: "dl", x1: 11.5, x2: 23, y0: 55.7, sag: 1.0 },
   { id: "dr", x1: 77, x2: 99, y0: 55.7, sag: 1.0 },
 ];
 
@@ -262,6 +263,35 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
     cards: [
       [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(6)],
       [experienceCard, cx(7)],
+      [
+        snap(
+          "snap-fit-kids",
+          "Young testers",
+          "/photos/projects/smart-abacus/07-child-testing.jpg",
+          "A young visitor trying the Smart Abacus at FIT Expo.",
+          "/competitions/fit-expo-2025",
+          "Snapshot · FIT Expo",
+          "clay"
+        ),
+        cx(8),
+      ],
+    ],
+  },
+  {
+    string: "dl",
+    cards: [
+      [
+        snap(
+          "snap-abacus-presenting",
+          "Presenting Smart Abacus",
+          "/photos/projects/smart-abacus/03-presenting-1.jpg",
+          "Showing school groups how the abacus responds to every bead.",
+          "/competitions/fit-expo-2025",
+          "Snapshot · FIT Expo",
+          "clay"
+        ),
+        cx(1),
+      ],
     ],
   },
   { string: "dr", cards: [[certificatesCard, cx(7)], [contact, cx(8)]] },
