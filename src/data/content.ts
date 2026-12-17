@@ -636,7 +636,7 @@ export type Engagement = {
 const ind = (org: string, items: [string, string][]) =>
   items.map(([f, alt]) => ({ src: `/photos/industry/${org}/${f}.jpg`, alt }));
 
-export const engagements: Engagement[] = [
+const engagementsRaw: Engagement[] = [
   {
     slug: "vitalhub",
     name: "VitalHub Innovations Lab",
@@ -725,3 +725,8 @@ export const engagements: Engagement[] = [
     relatedProject: "dart-global-pms",
   },
 ];
+
+const engagementOrder = ["vitalhub", "dart-global", "sysco-labs", "avantrio"];
+export const engagements: Engagement[] = engagementOrder.map(
+  (slug) => engagementsRaw.find((e) => e.slug === slug)!
+);

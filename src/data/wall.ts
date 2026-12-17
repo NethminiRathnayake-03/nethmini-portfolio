@@ -254,34 +254,34 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
     string: "cl",
     cards: [
       [industry("vitalhub", "VitalHub Lab", ["Industry Reconnaissance", "6-month module"]), cx(0)],
-      [industry("sysco-labs", "Sysco LABS", ["Industry Visit 1.0"]), cx(1)],
-      [industry("avantrio", "Avantrio", ["Startup insights"]), cx(2)],
+      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(1)],
+      [industry("sysco-labs", "Sysco LABS", ["Industry Visit 1.0"]), cx(2)],
     ],
   },
   {
     string: "cr",
     cards: [
-      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(6)],
+      [industry("avantrio", "Avantrio", ["Startup insights"]), cx(6)],
       [
         snap(
-          "snap-fit-kids",
-          "Young testers",
-          "/photos/projects/smart-abacus/07-child-testing.jpg",
-          "A young visitor trying the Smart Abacus at FIT Expo.",
+          "snap-fit-prep",
+          "Getting the stand ready",
+          "/photos/projects/fitexpo/fit-1.jpg",
+          "Preparing the Smart Abacus stand before the doors opened at FIT Expo 2025.",
           "/competitions/fit-expo-2025",
-          "Snapshot · FIT Expo",
+          "Competition photo · FIT Expo",
           "clay"
         ),
         cx(7),
       ],
       [
         snap(
-          "snap-abacus-presenting",
-          "Presenting Smart Abacus",
-          "/photos/projects/smart-abacus/03-presenting-1.jpg",
-          "Showing school groups how the abacus responds to every bead.",
+          "snap-fit-crowd",
+          "A crowd at the stand",
+          "/photos/projects/fitexpo/fit-4.jpg",
+          "Visitors gathered around the Smart Abacus, watching the beads light up.",
           "/competitions/fit-expo-2025",
-          "Snapshot · FIT Expo",
+          "Competition photo · FIT Expo",
           "clay"
         ),
         cx(8),

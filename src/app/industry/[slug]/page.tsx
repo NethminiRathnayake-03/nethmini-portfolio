@@ -32,7 +32,7 @@ export default async function EngagementPage({ params }: { params: Promise<{ slu
             className="inline-flex items-center gap-1.5 text-sm"
             style={{ color: "var(--deep)" }}
           >
-            <ArrowLeft size={15} aria-hidden="true" /> All industry cooperation
+            <ArrowLeft size={15} aria-hidden="true" /> All co-operations, clients &amp; visits
           </Link>
           <p className="mt-5 text-sm" style={{ color: "var(--deep)" }}>
             {e.kind}

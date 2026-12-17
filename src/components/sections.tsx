@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, Building2, Download, FileText } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
-import TechLogos from "@/components/TechLogos";
+import SkillsExplorer, { type ExplorerGroup } from "@/components/SkillsExplorer";
+import { getLogo, usedIn } from "@/lib/techLogos";
 import DocViewer from "@/components/DocViewer";
 import ContactForm from "@/components/ContactForm";
 import {
@@ -18,7 +19,6 @@ import {
   profile,
   projects,
   skills,
-  type Accent,
 } from "@/data/content";
 import { toneStyle } from "@/lib/accents";
 import { Mail, MapPin, Phone, Trophy } from "lucide-react";
@@ -128,15 +128,13 @@ export function AboutDetails() {
 
       <section style={toneStyle("sage")} className="panel p-7 md:col-span-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-2xl">Industry cooperation</h2>
+          <h2 className="font-display text-2xl">Industry Co-operations, Clients, Explorations &amp; Visits</h2>
           <Link href="/industry" className="text-sm underline underline-offset-4">
             See all visits &amp; photos
           </Link>
         </div>
-        <ul className="mt-4 grid gap-4 md:grid-cols-3">
-          {engagements
-            .filter((e) => e.slug !== "dart-global")
-            .map((x) => (
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {engagements.map((x) => (
               <li key={x.slug} className="cream-card p-5">
                 <p className="font-medium">{x.name}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-ink/75">{x.blurb}</p>
@@ -169,47 +167,106 @@ export function AboutDetails() {
 }
 
 /* ───────────── Skills ───────────── */
-const skillTones: Accent[] = ["blue", "sage", "mustard", "clay", "plum"];
+const look: Record<string, Pick<ExplorerGroup, "gradient" | "solid" | "deep" | "glyph">> = {
+  languages: { gradient: "linear-gradient(145deg,#cfe0f7,#e3d8fb)", solid: "#4f7bd0", deep: "#1f3f86", glyph: "code" },
+  web: { gradient: "linear-gradient(145deg,#cdeedd,#d3f1f6)", solid: "#2f9e6e", deep: "#145a3b", glyph: "globe" },
+  databases: { gradient: "linear-gradient(145deg,#fbeaa6,#ffd9b0)", solid: "#d19a1a", deep: "#6b4a05", glyph: "database" },
+  tools: { gradient: "linear-gradient(145deg,#ffd9c2,#ffc9d9)", solid: "#e0653f", deep: "#7a2a10", glyph: "wrench" },
+  embedded: { gradient: "linear-gradient(145deg,#e6d4f5,#cfd8fb)", solid: "#8a55c9", deep: "#43217a", glyph: "cpu" },
+};
+
+function TechRibbon() {
+  const chips = skills
+    .flatMap((s) => s.items)
+    .map((name) => getLogo(name))
+    .filter((l) => l.brand);
+  return (
+    <div className="ribbon mt-6" aria-hidden="true">
+      <div className="ribbon-track">
+        {[...chips, ...chips].map((l, i) => (
+          <span
+            key={i}
+            className="mr-3 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_12px_18px_-12px_rgba(60,40,20,0.6)]"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill={`#${l.brand!.hex}`}>
+              <path d={l.brand!.path} />
+            </svg>
+            {l.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function SkillsSection({ level = 1 }: { level?: Level }) {
+  const total = skills.reduce((n, s) => n + s.items.length, 0);
+  const groups: ExplorerGroup[] = skills.map((s) => ({
+    id: s.id,
+    group: s.group,
+    blurb: s.blurb,
+    ...look[s.id],
+    items: s.items.map((name) => {
+      const l = getLogo(name);
+      return { name, label: l.label, brand: l.brand, icon: l.icon, projects: usedIn(name) };
+    }),
+  }));
+  const stats = [
+    { n: total, t: "technologies", bg: "#cfeccf" },
+    { n: skills.length, t: "skill areas", bg: "#d8d2f6" },
+    { n: projects.length, t: "projects built", bg: "#f7e7a8" },
+  ];
+
   return (
     <>
-      <section style={toneStyle("sage")} className="panel p-7 text-center sm:p-10">
-        <H level={level} className="font-display text-4xl sm:text-5xl">
+      <section
+        className="panel p-7 text-center sm:p-12"
+        style={{ background: "linear-gradient(135deg,#cdeedd,#cfe0f7 52%,#e6d4f5)", ["--solid" as string]: "#2f9e6e" }}
+      >
+        <span className="blob left-[5%] top-[14%] h-14 w-14 bg-[#fbe9a0]" />
+        <span className="blob right-[7%] top-[18%] h-20 w-20 bg-[#ffc9d9]" />
+        <span className="blob bottom-[12%] right-[22%] h-10 w-10 bg-[#cfeccf]" />
+        <H level={level} className="relative font-display text-4xl sm:text-6xl">
           Key skills
         </H>
         <Rule />
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
-          What I use day to day, grouped by the kind of work it supports.
+        <p className="relative mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
+          The tools I use day to day, grouped by the kind of work they support. Tap any logo to see which of my
+          projects used it.
         </p>
+        <ul className="relative mt-7 flex flex-wrap justify-center gap-3">
+          {stats.map((x) => (
+            <li
+              key={x.t}
+              className="rounded-full px-5 py-2.5 shadow-[inset_0_2px_0_rgba(255,255,255,0.7),0_12px_18px_-12px_rgba(60,40,20,0.5)]"
+              style={{ background: x.bg }}
+            >
+              <span className="font-display text-2xl">{x.n}</span>
+              <span className="ml-2 text-sm text-ink/75">{x.t}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {skills.map((s, i) => (
-          <section
-            key={s.id}
-            id={s.id}
-            style={toneStyle(skillTones[i % skillTones.length])}
-            className="panel scroll-mt-28 p-7"
-          >
-            <h3 className="font-display text-2xl">{s.group}</h3>
-            <p className="mt-2 text-ink/75">{s.blurb}</p>
-            <TechLogos items={s.items} />
-          </section>
-        ))}
+      <TechRibbon />
 
-        <section style={toneStyle("plum")} className="panel p-7">
-          <h3 className="font-display text-2xl">Next on my list</h3>
-          <p className="mt-2 text-ink/75">Where I want to grow beyond the code.</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {hopingToLearn.map((it) => (
-              <li key={it} className="rounded-full bg-white/75 px-3 py-1.5 text-sm text-ink/85">
-                {it}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <SkillsExplorer groups={groups} />
+
+      <section style={toneStyle("plum")} className="panel mt-5 p-7">
+        <h3 className="font-display text-2xl">Next on my list</h3>
+        <p className="mt-2 text-ink/75">Where I want to grow beyond the code.</p>
+        <ul className="mt-5 flex flex-wrap gap-2.5">
+          {hopingToLearn.map((it, i) => (
+            <li
+              key={it}
+              className="rounded-full px-4 py-2 text-sm shadow-[inset_0_2px_0_rgba(255,255,255,0.7),0_10px_16px_-10px_rgba(60,40,20,0.5)]"
+              style={{ background: ["#cfeccf", "#f7e7a8", "#d8d2f6", "#ffd1de"][i % 4] }}
+            >
+              {it}
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
@@ -308,12 +365,12 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
     <section style={toneStyle("sage")} className="panel p-6 sm:p-10">
       <div className="text-center">
         <H level={level} className="font-display text-4xl sm:text-5xl">
-          Industry cooperation
+          Industry Co-operations, Clients,<br className="hidden sm:block" /> Explorations &amp; Visits
         </H>
         <Rule />
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
-          Companies I&apos;ve visited, collaborated with and built for, from a six-month Industry Reconnaissance
-          module to a live client project.
+          Companies I&apos;ve explored and visited, collaborated with, and built for, from a six-month Industry
+          Reconnaissance module to a live client project handed over in person.
         </p>
       </div>
       <div className="mt-9 grid gap-6 md:grid-cols-2">
