@@ -128,7 +128,7 @@ export function AboutDetails() {
 
       <section style={toneStyle("sage")} className="panel p-7 md:col-span-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-2xl">Industry Co-operations, Clients, Explorations &amp; Visits</h2>
+          <h2 className="font-display text-2xl">Industry Co-operations, Clients &amp; Visits</h2>
           <Link href="/industry" className="text-sm underline underline-offset-4">
             See all visits &amp; photos
           </Link>
@@ -365,11 +365,11 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
     <section style={toneStyle("sage")} className="panel p-6 sm:p-10">
       <div className="text-center">
         <H level={level} className="font-display text-4xl sm:text-5xl">
-          Industry Co-operations, Clients,<br className="hidden sm:block" /> Explorations &amp; Visits
+          Industry Co-operations,<br className="hidden sm:block" /> Clients &amp; Visits
         </H>
         <Rule />
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
-          Companies I&apos;ve explored and visited, collaborated with, and built for, from a six-month Industry
+          Companies I&apos;ve visited, collaborated with, and built for, from a six-month Industry
           Reconnaissance module to a live client project handed over in person.
         </p>
       </div>
