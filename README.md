@@ -4,7 +4,8 @@ A study room you can explore. Next.js · TypeScript · Tailwind CSS · Framer Mo
 
 - `/` — the room: cards pinned on the wall. Click one to enlarge it, then **View** or **Back**.
 - Drag the floor lamp's dimmer up/down to change the light; click the record player to play calm music
-- `/about`, `/skills`, `/projects`, `/projects/[slug]`, `/competitions`, `/competitions/[slug]`, `/industry`, `/industry/[slug]`, `/contact`
+- `/home` is one long scrolling page with a menu that highlights the section you're in
+- `/about`, `/skills`, `/projects`, `/projects/[slug]`, `/competitions`, `/competitions/[slug]`, `/industry`, `/industry/[slug]`, `/experience`, `/contact`
 
 ## Where to edit things
 - `src/data/content.ts` — projects (videos, screenshots, links), competitions, skills, CV text
@@ -19,3 +20,6 @@ A study room you can explore. Next.js · TypeScript · Tailwind CSS · Framer Mo
 npm install
 npm run dev
 ```
+
+## Certificates
+Add a scan to `public/certs/` and set its `file` in `certificates` (src/data/content.ts). Without a file the site shows "Not uploaded yet".

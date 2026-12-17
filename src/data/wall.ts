@@ -21,13 +21,15 @@ export type IconName =
 
 export type WallCard = {
   id: string;
-  kind: "project" | "about" | "skill" | "competition" | "contact" | "industry" | "photo";
+  kind: "project" | "about" | "skill" | "competition" | "contact" | "industry" | "photo" | "experience" | "certificate";
   tag: string;
   title: string;
   blurb: string;
   accent: Accent;
   icon: IconName;
   image?: string;
+  /** which part of a tall image to show on the card */
+  focus?: "top" | "center";
   chips?: string[];
   href: string;
   cta: string;
@@ -63,6 +65,7 @@ const projectDrafts: Draft[] = projects.map((p) => ({
   accent: p.accent,
   icon: "rocket",
   image: p.cover,
+  focus: p.coverFocus ?? "top",
   chips: p.stack.slice(0, 4),
   href: `/projects/${p.slug}`,
   cta: "View project",
@@ -93,6 +96,7 @@ const competition = (slug: string, chips: string[]): Draft => ({
   accent: comp[slug].accent,
   icon: "trophy",
   image: comp[slug].cover,
+  focus: "center",
   chips,
   href: `/competitions/${slug}`,
   cta: "View competition",
@@ -108,6 +112,7 @@ const industry = (slug: string, title: string, chips: string[]): Draft => ({
   accent: eng[slug].accent,
   icon: "building",
   image: eng[slug].cover,
+  focus: "center",
   chips,
   href: `/industry/${slug}`,
   cta: "View photos & details",
@@ -130,6 +135,7 @@ const snap = (
   accent,
   icon: "building",
   image,
+  focus: "center",
   href,
   cta: "Open the photos",
 });
@@ -144,6 +150,7 @@ const about: Draft = {
   accent: "plum",
   icon: "user",
   image: profile.photo,
+  focus: "top",
   chips: ["CGPA 3.67", "Dean's List", "Auspify intern"],
   href: "/about",
   cta: "View about me",
@@ -173,30 +180,60 @@ const fitTeam = snap(
   "clay"
 );
 
+const dartHandover = snap(
+  "snap-dart-handover",
+  "Dart Global handover",
+  "/photos/industry/dart-global/handover-team.jpg",
+  "Handing the system over at Dart Global Sri Lanka to the HR manager, who was the project owner, and their technical team.",
+  "/industry/dart-global",
+  "Client photo · Dart Global",
+  "sage"
+);
+
+const experienceCard: Draft = {
+  id: "experience",
+  kind: "experience",
+  tag: "Industry experience",
+  title: "Auspify intern",
+  blurb:
+    "Software Development Intern at Auspify Technologies (remote), September to October 2026. You can view the internship letter.",
+  accent: "mustard",
+  icon: "building",
+  image: "/certs/auspify-internship-letter.jpg",
+  focus: "top",
+  chips: ["Software Development Intern", "Sep – Oct 2026"],
+  href: "/experience",
+  cta: "View experience & letter",
+};
+
+const certificatesCard: Draft = {
+  id: "certificates",
+  kind: "certificate",
+  tag: "Certificates",
+  title: "Certificates",
+  blurb: "NIBM Computer Science and my other courses. Open any certificate to view it.",
+  accent: "blue",
+  icon: "trophy",
+  image: "/certs/nibm-computer-science.jpg",
+  focus: "top",
+  chips: ["NIBM", "Python", "British Council", "Web Design"],
+  href: "/experience#certificates",
+  cta: "View certificates",
+};
+
 const rows: { string: string; cards: [Draft, number][] }[] = [
   {
     string: "a",
     cards: [
       [P["dart-global-pms"], cx(0)],
-      [P["swiftdrop"], cx(1)],
-      [P["jogylink"], cx(2)],
+      [P["lexaspeakai"], cx(1)],
+      [P["swiftdrop"], cx(2)],
       [P["vantage"], cx(3)],
-      [P["lexaspeakai"], cx(4)],
+      [P["jogylink"], cx(4)],
       [P["smart-abacus"], cx(5)],
       [P["inkwell"], cx(6)],
-      [fitTeam, cx(7)],
-      [
-        snap(
-          "snap-sysco-group",
-          "Industry Visit 1.0",
-          eng["sysco-labs"].cover!,
-          "Group photo from the Sysco LABS industry visit.",
-          "/industry/sysco-labs",
-          "Snapshot · Sysco LABS",
-          "clay"
-        ),
-        cx(8),
-      ],
+      [dartHandover, cx(7)],
+      [fitTeam, cx(8)],
     ],
   },
   {
@@ -224,19 +261,7 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
   {
     string: "cr",
     cards: [
-      [industry("dart-global", "Dart Global", ["25-country client", "Team of 5"]), cx(6)],
-      [
-        snap(
-          "snap-vitalhub-group",
-          "With the VitalHub team",
-          eng["vitalhub"].cover!,
-          "Group photo at the VitalHub Innovations Lab visit.",
-          "/industry/vitalhub",
-          "Snapshot · VitalHub",
-          "blue"
-        ),
-        cx(7),
-      ],
+      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(6)],
       [
         snap(
           "snap-fit-kids",
@@ -247,30 +272,8 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
           "Snapshot · FIT Expo",
           "clay"
         ),
-        cx(8),
+        cx(7),
       ],
-    ],
-  },
-  {
-    string: "dl",
-    cards: [
-      [
-        snap(
-          "snap-avantrio",
-          "At Avantrio",
-          eng["avantrio"].cover!,
-          "Meeting with the team at the Avantrio office.",
-          "/industry/avantrio",
-          "Snapshot · Avantrio",
-          "plum"
-        ),
-        cx(1),
-      ],
-    ],
-  },
-  {
-    string: "dr",
-    cards: [
       [
         snap(
           "snap-abacus-presenting",
@@ -281,11 +284,12 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
           "Snapshot · FIT Expo",
           "clay"
         ),
-        cx(7),
+        cx(8),
       ],
-      [contact, cx(8)],
     ],
   },
+  { string: "dl", cards: [[experienceCard, cx(1)]] },
+  { string: "dr", cards: [[certificatesCard, cx(7)], [contact, cx(8)]] },
 ];
 
 export const wallCards: WallCard[] = rows.flatMap((row) =>

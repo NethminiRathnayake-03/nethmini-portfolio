@@ -62,7 +62,7 @@ function Face({ card, big = false }: { card: WallCard; big?: boolean }) {
           alt=""
           fill
           sizes={big ? "(max-width: 640px) 90vw, 480px" : "180px"}
-          className={card.kind === "about" ? "object-cover object-top" : "object-cover object-top"}
+          className={card.focus === "center" ? "object-cover object-center" : "object-cover object-top"}
         />
       ) : (
         <Icon className="face-icon" strokeWidth={1.5} aria-hidden="true" />

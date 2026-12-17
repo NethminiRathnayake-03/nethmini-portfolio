@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             alt={`${p.short} preview`}
             fill
             sizes="(max-width: 1024px) 100vw, 45vw"
-            className="object-cover object-top"
+            className={`object-cover ${p.coverFocus === "center" ? "object-center" : "object-top"}`}
             priority
           />
         </div>
@@ -127,7 +127,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h2 className="font-display text-3xl">Screens</h2>
         <div className="mt-4">
           {p.images.length > 0 ? (
-            <Gallery images={p.images} />
+            <Gallery images={p.images} fit={p.coverFocus === "center" ? "center" : "top"} />
           ) : (
             <div className="soft soft-white flex items-center gap-4 border-2 border-dashed border-black/10 p-6 text-ink/60 shadow-none">
               <ImageIcon size={26} aria-hidden="true" />

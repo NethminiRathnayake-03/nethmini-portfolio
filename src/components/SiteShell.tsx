@@ -5,11 +5,13 @@ import type { Accent } from "@/data/content";
 import { accents } from "@/lib/accents";
 
 const nav = [
+  { href: "/home", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/skills", label: "Skills" },
   { href: "/projects", label: "Projects" },
   { href: "/competitions", label: "Competitions" },
   { href: "/industry", label: "Industry" },
+  { href: "/experience", label: "Experience" },
   { href: "/contact", label: "Contact" },
 ];
 

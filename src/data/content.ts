@@ -29,12 +29,21 @@ export const education = [
   },
 ];
 
-export const experience = [
+export type Doc = { label: string; file?: string };
+
+export const experience: {
+  role: string;
+  org: string;
+  period: string;
+  note: string;
+  doc: Doc;
+}[] = [
   {
     role: "Software Development Intern",
     org: "Auspify Technologies (Remote)",
     period: "Sep 2026 – Oct 2026",
     note: "Completed assigned technical tasks, research and project activities within set deadlines.",
+    doc: { label: "Internship offer letter", file: "/certs/auspify-internship-letter.jpg" },
   },
 ];
 
@@ -53,11 +62,36 @@ export const industry = [
   },
 ];
 
-export const certifications = [
-  "Computer Science — NIBM, 2023",
-  "Python for Beginners — Faculty of IT, University of Moratuwa, 2024",
-  "English Language & Public Speaking — British Council, 2023",
-  "Web Design for Beginners — Faculty of IT, University of Moratuwa, 2024",
+export type Certificate = {
+  title: string;
+  issuer: string;
+  period: string;
+  /** leave undefined until the scan is uploaded */
+  file?: string;
+};
+
+export const certificates: Certificate[] = [
+  {
+    title: "Computer Science",
+    issuer: "National Institute of Business Management (NIBM)",
+    period: "Mar 2023 – Jul 2023",
+    file: "/certs/nibm-computer-science.jpg",
+  },
+  {
+    title: "Python for Beginners",
+    issuer: "Faculty of IT, University of Moratuwa",
+    period: "2024",
+  },
+  {
+    title: "English Language & Public Speaking",
+    issuer: "British Council",
+    period: "Apr 2023 – Aug 2023",
+  },
+  {
+    title: "Web Design for Beginners",
+    issuer: "Faculty of IT, University of Moratuwa",
+    period: "2024",
+  },
 ];
 
 export const activities = [
@@ -169,6 +203,8 @@ export type Project = {
   description: string;
   highlights: string[];
   cover: string;
+  /** which part of a tall cover image to show */
+  coverFocus?: "top" | "center";
   images: { src: string; alt: string }[];
   videos: ProjectVideo[];
   live?: string;
@@ -176,7 +212,7 @@ export type Project = {
   note?: string;
 };
 
-export const projects: Project[] = [
+const projectsRaw: Project[] = [
   {
     slug: "dart-global-pms",
     year: "2026",
@@ -211,16 +247,22 @@ export const projects: Project[] = [
     })),
     videos: [
       {
+        label: "Promo",
+        src: "/videos/dartglobal-promo.mp4",
+        poster: "/videos/dartglobal-promo.jpg",
+        caption: "A 70-second introduction to the performance management system.",
+      },
+      {
         label: "Demo",
         src: "/videos/dartglobal-demo.mp4",
         poster: "/videos/dartglobal-demo.jpg",
-        ratio: "1280 / 606",
+        ratio: "1080 / 810",
         caption:
           "Walkthrough of template creation, assignment, the team view and performance reports.",
       },
     ],
     repo: "https://github.com/madhusiva19/pms",
-    note: "Client system — live access is restricted, so the demo video shows it running.",
+    note: "Client system: live access is restricted, so the videos show it running. Handed over to Dart Global Sri Lanka.",
   },
   {
     slug: "swiftdrop",
@@ -342,6 +384,12 @@ export const projects: Project[] = [
     })),
     videos: [
       {
+        label: "Promo",
+        src: "/videos/vantage-promo.mp4",
+        poster: "/videos/vantage-promo.jpg",
+        caption: "A short promo with voice-over for the 3D and AR shopping platform.",
+      },
+      {
         label: "Demo",
         src: "/videos/vantage-demo.mp4",
         poster: "/videos/vantage-demo.jpg",
@@ -385,6 +433,13 @@ export const projects: Project[] = [
     })),
     videos: [
       {
+        label: "Promo",
+        src: "/videos/lexaspeak-promo.mp4",
+        poster: "/videos/lexaspeak-promo.jpg",
+        ratio: "1280 / 960",
+        caption: "A short promo with voice-over for the AI English coaching platform.",
+      },
+      {
         label: "Demo",
         src: "/videos/lexaspeak-demo.mp4",
         poster: "/videos/lexaspeak-demo.jpg",
@@ -412,6 +467,7 @@ export const projects: Project[] = [
       "Built a companion web app that talks to the device over MQTT through an ESP8266.",
     ],
     cover: "/photos/projects/smart-abacus/06-product-clean.jpg",
+    coverFocus: "center",
     images: [
       "06-product-clean",
       "07-child-testing",
@@ -461,6 +517,19 @@ export const projects: Project[] = [
   },
 ];
 
+const projectOrder = [
+  "dart-global-pms",
+  "lexaspeakai",
+  "swiftdrop",
+  "vantage",
+  "jogylink",
+  "smart-abacus",
+  "inkwell",
+];
+export const projects: Project[] = projectOrder.map(
+  (slug) => projectsRaw.find((p) => p.slug === slug)!
+);
+
 export type Competition = {
   slug: string;
   name: string;
@@ -481,11 +550,10 @@ const fitExpoNew = [1, 2, 3, 4].map((n) => ({
 }));
 const fitExpoAbacus = [
   "06-product-clean",
-  "01-product",
   "03-presenting-1",
-  "04-presenting-2",
-  "05-child-testing",
   "07-child-testing",
+  "01-product",
+  "04-presenting-2",
   "02-presenter-badge",
 ].map((f) => ({
   src: `/photos/projects/smart-abacus/${f}.jpg`,
@@ -508,7 +576,19 @@ export const competitions: Competition[] = [
       "School groups and fellow students tried it hands-on and watched the beads respond in real time.",
     ],
     cover: "/photos/projects/smart-abacus/06-product-clean.jpg",
-    gallery: [fitExpoNew[1], ...fitExpoAbacus.slice(0, 2), ...fitExpoNew.filter((_, i) => i !== 1), ...fitExpoAbacus.slice(2)],
+    // the first six: team, product, presenting, young tester, working at the stand, product close-up
+    gallery: [
+      fitExpoNew[1],
+      fitExpoAbacus[0],
+      fitExpoAbacus[1],
+      fitExpoAbacus[2],
+      fitExpoNew[0],
+      fitExpoAbacus[3],
+      fitExpoNew[2],
+      fitExpoNew[3],
+      fitExpoAbacus[4],
+      fitExpoAbacus[5],
+    ],
     relatedProject: "smart-abacus",
   },
   {
@@ -626,18 +706,22 @@ export const engagements: Engagement[] = [
   {
     slug: "dart-global",
     name: "Dart Global Logistics Inc.",
-    kind: "Client collaboration · Performance management system",
-    period: "2026",
+    kind: "Client collaboration · Project handover",
+    period: "Performance management system, 2026",
     accent: "sage",
     blurb:
-      "Working with a real aviation and logistics client across 25 countries to build their employee performance management system.",
+      "Built a performance management system for Dart Global Logistics, then handed it over in person at their Sri Lanka office to the HR manager, Mr. Buddhika, who was the project owner, and to their technical team.",
     details: [
-      "Team of 5 delivering the system for the client.",
-      "Owned the Global Template Management module end to end.",
-      "Configured 40+ real templates with 400+ assignment rules from client data.",
+      "Team of 5 delivering the system for a 25-country aviation and logistics client.",
+      "Handover at Dart Global Sri Lanka with the project owner (the HR manager) and the company's software team.",
+      "I owned the Global Template Management module end to end and configured 40+ real templates with 400+ assignment rules.",
     ],
-    cover: "/photos/projects/pms/01-hq-dashboard.png",
-    gallery: [],
+    cover: "/photos/industry/dart-global/handover-group.jpg",
+    gallery: ind("dart-global", [
+      ["handover-group", "Project handover with the Dart Global HR manager and team"],
+      ["handover-team", "The project team at the Dart Global Sri Lanka office"],
+      ["handover-selfie", "Team selfie after the handover at Dart Global"],
+    ]),
     relatedProject: "dart-global-pms",
   },
 ];

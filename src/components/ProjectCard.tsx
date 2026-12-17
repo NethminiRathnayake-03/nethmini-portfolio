@@ -14,7 +14,7 @@ export default function ProjectCard({ p }: { p: Project }) {
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+            className={`object-cover ${p.coverFocus === "center" ? "object-center" : "object-top"} transition-transform duration-300 group-hover:scale-105`}
           />
           {p.videos.length > 0 && (
             <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-xs text-white">

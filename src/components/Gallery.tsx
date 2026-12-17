@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 type Img = { src: string; alt: string };
 const PER_PAGE = 6;
 
-export default function Gallery({ images }: { images: Img[] }) {
+export default function Gallery({ images, fit = "center" }: { images: Img[]; fit?: "top" | "center" }) {
   const pages = Math.max(1, Math.ceil(images.length / PER_PAGE));
   const [page, setPage] = useState(0);
   const [dir, setDir] = useState(1);
@@ -65,7 +65,7 @@ export default function Gallery({ images }: { images: Img[] }) {
                       alt={img.alt}
                       fill
                       sizes="(max-width: 640px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className={`object-cover ${fit === "top" ? "object-top" : "object-center"} transition-transform duration-300 group-hover:scale-105`}
                     />
                   </button>
                 </li>
