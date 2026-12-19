@@ -11,7 +11,6 @@ const slugIcon = { spark: Trophy, coderush: Code } as const;
 export function CompetitionsSection({ level = 1 }: { level?: Level }) {
   const fit = competitions[0];
   const others = competitions.slice(1);
-  const stack = [fit.gallery[0], fit.gallery[1], fit.gallery[2]];
 
   return (
     <>
@@ -52,23 +51,18 @@ export function CompetitionsSection({ level = 1 }: { level?: Level }) {
             </div>
           </div>
 
-          <Link href={`/competitions/${fit.slug}`} aria-label="Open the FIT Expo photos" className="group relative mx-auto block h-[300px] w-full max-w-[460px] sm:h-[340px]">
-            {stack.map((img, i) => (
-              <span
-                key={img.src}
-                className="absolute w-[58%] rounded-md bg-[#fbf6ea] p-2 pb-6 shadow-[0_20px_30px_-14px_rgba(60,30,10,0.6)] transition-transform duration-500"
-                style={{
-                  left: ["0%", "26%", "42%"][i],
-                  top: ["6%", "22%", "0%"][i],
-                  transform: `rotate(${[-7, 5, -2][i]}deg)`,
-                  zIndex: i + 1,
-                }}
-              >
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-sm">
-                  <Image src={img.src} alt={img.alt} fill sizes="260px" className="object-cover object-center" />
-                </span>
-              </span>
-            ))}
+          <Link
+            href={`/competitions/${fit.slug}`}
+            aria-label="Open the FIT Expo photos"
+            className="group relative block aspect-video overflow-hidden rounded-[28px] border-[6px] border-white bg-white shadow-[0_26px_40px_-22px_rgba(60,30,10,0.6)]"
+          >
+            <Image
+              src={fit.cover!}
+              alt="Smart Abacus at FIT Expo 2025"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
           </Link>
         </section>
       </Reveal>

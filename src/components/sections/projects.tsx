@@ -30,10 +30,11 @@ export function ProjectsSection({ level = 1 }: { level?: Level }) {
           { n: videos, t: "videos", bg: "#ffd1de" },
           { n: projects.filter((p) => p.type.toLowerCase().includes("client")).length, t: "live client system", bg: "#cfeccf" },
         ]}
-      />
-      <div className="mt-8">
-        <ProjectsExplorer items={items} />
-      </div>
+      >
+        <div className="mt-9">
+          <ProjectsExplorer items={items} />
+        </div>
+      </SectionHero>
     </>
   );
 }

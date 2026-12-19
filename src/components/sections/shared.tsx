@@ -60,7 +60,7 @@ export function SectionHero({
           ))}
         </ul>
       )}
-      {children}
+      {children && <div className="relative text-left">{children}</div>}
     </section>
   );
 }

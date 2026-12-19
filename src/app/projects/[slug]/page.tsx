@@ -57,18 +57,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
 
-          {(p.live || p.repo) && (
+          {p.repo && (
             <div className="mt-7 flex flex-wrap gap-3">
-              {p.live && (
-                <a
-                  href={p.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-solid"
-                >
-                  Open live site <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
               {p.repo && (
                 <a
                   href={p.repo}

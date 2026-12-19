@@ -35,7 +35,7 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
           { n: 6, t: "month module", bg: "#f7e7a8" },
         ]}
       >
-        <ol className="relative mx-auto mt-9 grid max-w-3xl gap-3 sm:grid-cols-3" aria-label="Timeline of visits">
+        <ol className="mx-auto mt-9 grid max-w-3xl gap-3 sm:grid-cols-3" aria-label="Timeline of visits">
           {visits.map((v) => (
             <li key={v.what} className="rounded-3xl bg-white/65 p-4 text-left shadow-[inset_0_2px_0_rgba(255,255,255,0.8)]">
               <span className="flex items-center gap-2 text-sm font-medium" style={{ color: v.color }}>
@@ -46,9 +46,8 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
             </li>
           ))}
         </ol>
-      </SectionHero>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {engagements.map((e, i) => {
           const a = accents[e.accent];
           return (
@@ -97,6 +96,7 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
           );
         })}
       </div>
+      </SectionHero>
     </>
   );
 }

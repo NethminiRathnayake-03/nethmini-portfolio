@@ -69,11 +69,6 @@ export default function ProjectCard({ p, logos = [] }: { p: Project; logos?: Log
               Code
             </a>
           )}
-          {p.live && (
-            <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-10 !px-5 !text-sm">
-              Live demo
-            </a>
-          )}
         </div>
       </div>
     </article>
