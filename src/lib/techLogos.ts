@@ -123,3 +123,41 @@ export function usedIn(name: string): { slug: string; name: string }[] {
     .filter((p) => re.test([...p.stack, p.description, ...p.highlights].join(" ")))
     .map((p) => ({ slug: p.slug, name: p.short }));
 }
+
+/** small logo row for a project card, taken from its stack list */
+const stackMap: [RegExp, string][] = [
+  [/next\.js/i, "Next.js"],
+  [/react/i, "React"],
+  [/typescript/i, "TypeScript"],
+  [/javascript|html\/css\/js/i, "JavaScript"],
+  [/python/i, "Python"],
+  [/flask/i, "Flask"],
+  [/java 21|^java$/i, "Java"],
+  [/spring boot/i, "Spring Boot"],
+  [/express/i, "Express.js"],
+  [/supabase/i, "Supabase (Row-Level Security)"],
+  [/neon/i, "Neon"],
+  [/postgres/i, "PostgreSQL"],
+  [/mysql/i, "MySQL"],
+  [/php/i, "PHP"],
+  [/rabbitmq/i, "RabbitMQ"],
+  [/docker/i, "Docker"],
+  [/kubernetes/i, "Kubernetes"],
+  [/tailwind/i, "Tailwind CSS"],
+  [/arduino/i, "Arduino Mega"],
+];
+
+export function logosForStack(stack: string[], max = 6): Logo[] {
+  const seen = new Set<string>();
+  const out: Logo[] = [];
+  for (const s of stack) {
+    for (const [re, key] of stackMap) {
+      if (re.test(s) && !seen.has(key)) {
+        seen.add(key);
+        const l = logos[key];
+        if (l?.brand) out.push(l);
+      }
+    }
+  }
+  return out.slice(0, max);
+}

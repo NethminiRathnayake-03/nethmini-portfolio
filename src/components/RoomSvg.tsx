@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
 import { strings } from "@/data/wall";
 
 type Part = "full" | "desk";
@@ -41,6 +41,14 @@ export default function RoomSvg({
   touched = true,
 }: Props) {
   const ref = useRef<SVGSVGElement>(null);
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    setNow(new Date());
+    const t = window.setInterval(() => setNow(new Date()), 20000);
+    return () => window.clearInterval(t);
+  }, []);
+  const clock = now ? now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+  const day = now ? now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" }) : "";
   const id = (n: string) => `${part}-${n}`;
   const full = part === "full";
   const viewBox = full ? "0 0 1600 1000" : "270 360 1060 470";
@@ -107,6 +115,14 @@ export default function RoomSvg({
           <stop offset="0" stopColor="#1b2a3b" />
           <stop offset="1" stopColor="#0f1722" />
         </linearGradient>
+        <linearGradient id={id("led")} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8a55ff" />
+          <stop offset="0.5" stopColor="#22d3ee" />
+          <stop offset="1" stopColor="#ff5fa2" />
+        </linearGradient>
+        <filter id={id("blur")} x="-20%" y="-100%" width="140%" height="300%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
         <linearGradient id={id("vinyl")} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#25262b" />
           <stop offset="1" stopColor="#0c0c0f" />
@@ -162,6 +178,25 @@ export default function RoomSvg({
         <rect x="1294" y="893" width="122" height="21" rx="3" fill="#8a6a8f" />
       </g>
 
+      {/* slat wall panel with a colour-shifting LED backlight */}
+      <g>
+        <g className="led-glow">
+          <rect x="560" y="372" width="500" height="60" rx="30" filter={`url(#${id("blur")})`} fill={`url(#${id("led")})`} />
+        </g>
+        <rect x="556" y="388" width="508" height="362" rx="12" style={fill("--slat")} />
+        <g stroke="#000" strokeOpacity="0.22" strokeWidth="2">
+          {Array.from({ length: 20 }, (_, i) => (
+            <path key={i} d={`M${580 + i * 24} 392V748`} />
+          ))}
+        </g>
+        <g stroke="#fff" strokeOpacity="0.07" strokeWidth="2">
+          {Array.from({ length: 20 }, (_, i) => (
+            <path key={i} d={`M${582 + i * 24} 392V748`} />
+          ))}
+        </g>
+        <rect x="556" y="386" width="508" height="5" rx="2.5" fill={`url(#${id("led")})`} className="led-strip" />
+      </g>
+
       {/* desk */}
       <g>
         <rect x="362" y="790" width="18" height="190" fill="#1b1d22" />
@@ -200,6 +235,16 @@ export default function RoomSvg({
         <text x="810" y="538" textAnchor="middle" fill="#b9c6d4" style={{ fontFamily: "var(--font-body)", fontSize: 15 }}>
           Software engineer intern · Full-stack &amp; AI
         </text>
+        {clock && (
+          <>
+            <text x="984" y="440" textAnchor="end" fill="#e9f0f8" style={{ fontFamily: "var(--font-display)", fontSize: 22 }}>
+              {clock}
+            </text>
+            <text x="984" y="458" textAnchor="end" fill="#8fa3b8" style={{ fontFamily: "var(--font-body)", fontSize: 12 }}>
+              {day} · Colombo
+            </text>
+          </>
+        )}
         <text x="810" y="590" textAnchor="middle" fill="#f2c27a" style={{ fontFamily: "var(--font-body)", fontSize: 14 }}>
           Pick any card on the wall to open it
         </text>
@@ -210,6 +255,25 @@ export default function RoomSvg({
       <rect x="690" y="730" width="240" height="14" rx="4" fill="#2a2e36" />
       <rect x="696" y="732" width="228" height="3" rx="1.5" fill="#fff" fillOpacity="0.14" />
       <ellipse cx="968" cy="738" rx="16" ry="7" fill="#2a2e36" />
+      <rect x="684" y="743" width="252" height="4" rx="2" fill={`url(#${id("led")})`} className="led-strip" />
+
+      {/* headphones on a stand */}
+      <g>
+        <ellipse cx="652" cy="743" rx="18" ry="4" fill="#1d1e22" />
+        <rect x="650" y="696" width="4" height="48" fill="#1d1e22" />
+        <path d="M624 716 Q652 664 680 716" fill="none" stroke="#2a2e36" strokeWidth="8" strokeLinecap="round" />
+        <rect x="617" y="708" width="15" height="26" rx="7" fill="#2a2e36" />
+        <rect x="672" y="708" width="15" height="26" rx="7" fill="#2a2e36" />
+        <rect x="619" y="713" width="5" height="16" rx="2.5" fill="#ff5fa2" fillOpacity="0.8" />
+        <rect x="680" y="713" width="5" height="16" rx="2.5" fill="#22d3ee" fillOpacity="0.8" />
+      </g>
+
+      {/* steam from the mug */}
+      <g fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="3">
+        <path className="steam s1" d="M1042 708q-6-10 0-18t0-16" />
+        <path className="steam s2" d="M1050 708q-6-10 0-18t0-16" />
+        <path className="steam s3" d="M1058 708q-6-10 0-18t0-16" />
+      </g>
 
       {/* desk lamp */}
       <g>
@@ -218,6 +282,19 @@ export default function RoomSvg({
         <path d="M1130 740 L1100 640 L1150 586" fill="none" stroke="#26272c" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M1118 566 L1186 586 L1166 628 L1102 606 Z" fill="#e0a640" />
         <ellipse cx="1140" cy="620" rx="26" ry="7" fill="#fff0c4" className="lamp-bulb" transform="rotate(18 1140 620)" />
+      </g>
+
+      <g className="lamp-glow" fill="#ffe7b0">
+        {Array.from({ length: 14 }, (_, i) => (
+          <circle
+            key={i}
+            className="mote"
+            cx={1040 + ((i * 37) % 220)}
+            cy={690 - ((i * 23) % 60)}
+            r={1.6 + (i % 3) * 0.7}
+            style={{ animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${6 + (i % 4)}s` }}
+          />
+        ))}
       </g>
 
       {/* record player */}
@@ -345,6 +422,19 @@ export default function RoomSvg({
           )}
         </g>
       )}
+
+      {/* a sleeping cat on the rug */}
+      <g className="cat" transform="translate(1100 922)">
+        <g className="cat-breath">
+          <ellipse cx="0" cy="0" rx="48" ry="21" fill="#d9a066" />
+          <path d="M-20 -14q4 9 0 18M2 -20q4 12 0 24M24 -14q4 9 0 18" stroke="#b97a3f" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="-50" cy="-4" r="15" fill="#d9a066" />
+          <path d="M-60 -15l-2-12 11 6zM-44 -17l4-12 7 9z" fill="#c98e55" />
+          <path d="M-58 -2q3 3 7 0M-47 -2q3 3 7 0" stroke="#5a3a1c" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <circle cx="-51" cy="3" r="2" fill="#e88f8f" />
+        </g>
+        <path className="cat-tail" d="M44 6q34 6 26 -22" fill="none" stroke="#d9a066" strokeWidth="9" strokeLinecap="round" />
+      </g>
 
       {/* chair, seen from behind */}
       <g>
