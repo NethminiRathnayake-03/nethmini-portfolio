@@ -54,11 +54,7 @@ export function IndustrySection({ level = 1 }: { level?: Level }) {
             <Reveal key={e.slug} delay={(i % 2) * 0.08}>
               <Link
                 href={`/industry/${e.slug}`}
-                style={{
-                  background: `linear-gradient(165deg,#fffaf0 30%,${a.tint})`,
-                  ["--solid" as string]: a.solid,
-                  ["--deep" as string]: a.deep,
-                }}
+                style={{ ["--solid" as string]: a.solid, ["--deep" as string]: a.deep }}
                 className="cream-card group flex h-full flex-col p-3 transition-transform duration-300 hover:-translate-y-1.5"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-black/5">

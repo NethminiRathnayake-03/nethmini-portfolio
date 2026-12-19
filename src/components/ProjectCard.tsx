@@ -11,7 +11,7 @@ export default function ProjectCard({ p, logos = [] }: { p: Project; logos?: Log
   const a = accents[p.accent];
   return (
     <article
-      style={{ ...toneStyle(p.accent), background: `linear-gradient(165deg,#fffaf0 35%, ${a.tint})` }}
+      style={toneStyle(p.accent)}
       className="cream-card group flex h-full flex-col overflow-hidden p-3 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5"
     >
       <Link href={`/projects/${p.slug}`} className="block" aria-label={`${p.short}: open project`}>
