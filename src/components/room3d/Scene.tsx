@@ -19,6 +19,8 @@ import {
 /** 1 world unit is about 45 cm. The wall is the plane z = 0 and the camera looks straight at it. */
 export const FLOOR = -4;
 const DESK_TOP = -2.45;
+/** the desk area sits left of centre so it lines up with the card columns */
+const DX = -1.28;
 
 export type SceneProps = {
   lit: number;
@@ -56,7 +58,7 @@ export function CameraRig({ scene }: { scene: boolean }) {
     } else {
       const upp = 7.4 / size.width;
       visH = size.height * upp;
-      cx = 0.4;
+      cx = 0.4 + DX;
       cy = -0.8;
     }
     cam.fov = (2 * Math.atan(visH / 2 / D) * 180) / Math.PI;
@@ -160,8 +162,8 @@ function Lights({ lit }: { lit: number }) {
       <pointLight position={[-6.8, -1.4, 2.4]} color="#ffcf8a" intensity={34 * glow} distance={18} decay={2} />
       {/* desk lamp */}
       <SpotAt
-        position={[3.3, -0.9, 1.0]}
-        target={[3.0, DESK_TOP, 1.0]}
+        position={[3.6 + DX, -0.9, 1.0]}
+        target={[3.3 + DX, DESK_TOP, 1.0]}
         color="#ffd7a0"
         intensity={46 * glow}
         angle={0.95}
@@ -170,7 +172,7 @@ function Lights({ lit }: { lit: number }) {
         castShadow
       />
       {/* TV backlight */}
-      <pointLight ref={led} position={[0.1, -0.3, 0.7]} intensity={5 * (1 - lit)} distance={10} decay={2} />
+      <pointLight ref={led} position={[0.1 + DX, -0.3, 0.7]} intensity={5 * (1 - lit)} distance={10} decay={2} />
     </>
   );
 }
@@ -291,6 +293,11 @@ function drawTv(c: HTMLCanvasElement, now: Date | null) {
   g.fillStyle = "#b9c6d4";
   g.font = '28px "Space Grotesk", system-ui, sans-serif';
   g.fillText("Software engineer intern \u00B7 Full-stack & AI", w / 2, h * 0.5 + 52);
+  g.strokeStyle = "rgba(242,194,122,0.6)";
+  g.lineWidth = 2;
+  g.beginPath();
+  g.roundRect(w / 2 - 270, h * 0.86 - 40, 540, 60, 30);
+  g.stroke();
   g.fillStyle = "#f2c27a";
   g.font = '26px "Space Grotesk", system-ui, sans-serif';
   g.fillText("Pick any card on the wall to open it", w / 2, h * 0.86);
@@ -457,7 +464,7 @@ function Shelf() {
   const oak = useMemo(() => woodTexture("#c79f6e", [1, 1], 13), []);
   const wood = <meshStandardMaterial map={oak} roughness={0.55} />;
   return (
-    <group position={[-2.55, -0.05, 0.1]}>
+    <group position={[1.22, -1.15, 0.1]} scale={0.9}>
       {/* cube frame */}
       <mesh position={[0, 0.48, 0.2]} castShadow receiveShadow>
         <boxGeometry args={[1.2, 0.05, 0.42]} />
@@ -549,9 +556,13 @@ function Laptop() {
       g.fillStyle = "#ffd978";
       g.font = '28px "Space Grotesk", sans-serif';
       ["2023", "2024", "2025", "2026"].forEach((y, i) => g.fillText(y, 110 + i * 140, 300));
-      g.fillStyle = "rgba(255,255,255,0.85)";
-      g.font = '26px "Space Grotesk", sans-serif';
-      g.fillText("Open the Home page \u2192", w / 2, 360);
+      g.fillStyle = hover ? "#ffffff" : "#ffd978";
+      g.beginPath();
+      g.roundRect(w / 2 - 125, 326, 250, 56, 28);
+      g.fill();
+      g.fillStyle = "#13224a";
+      g.font = '600 28px "Space Grotesk", sans-serif';
+      g.fillText("Click to open", w / 2, 364);
       tex.needsUpdate = true;
     };
     paint();
@@ -562,6 +573,7 @@ function Laptop() {
   return (
     <group
       position={[-0.05, DESK_TOP, 0.85]}
+      scale={hover ? 1.26 : 1.2}
       onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         router.push("/home");
@@ -603,7 +615,7 @@ function Laptop() {
 function DeskLamp({ lit }: { lit: number }) {
   const glow = glowOf(lit);
   return (
-    <group position={[3.3, DESK_TOP, 1.0]}>
+    <group position={[3.5, DESK_TOP, 1.0]}>
       <mesh position={[0, 0.03, 0]} castShadow>
         <cylinderGeometry args={[0.24, 0.26, 0.06, 28]} />
         <meshStandardMaterial color="#17181c" roughness={0.4} metalness={0.4} />
@@ -847,45 +859,101 @@ function FloorLamp({ lit, onLit }: { lit: number; onLit: (v: number) => void }) 
 }
 
 function Chair() {
-  const oak = useMemo(() => woodTexture("#b88957", [1, 1], 31), []);
-  const wood = <meshStandardMaterial map={oak} roughness={0.5} />;
+  const oak = useMemo(() => woodTexture("#a8743f", [1, 1], 31), []);
+  const wood = <meshStandardMaterial map={oak} roughness={0.42} />;
+  // one solid curved backrest that wraps over both rear posts
+  const rail = useMemo(() => {
+    const s = new THREE.Shape();
+    s.moveTo(-0.56, 0.36);
+    s.quadraticCurveTo(0, 0.68, 0.56, 0.36);
+    s.lineTo(0.53, 0.29);
+    s.quadraticCurveTo(0, 0.59, -0.53, 0.29);
+    s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelThickness: 0.025, bevelSize: 0.02, bevelSegments: 3, curveSegments: 32 });
+    g.rotateX(-Math.PI / 2);
+    return g;
+  }, []);
   return (
     <group position={[1.9, FLOOR, 2.7]} rotation={[0, 0.5, 0]}>
-      {/* legs */}
-      {[
-        [-0.45, -0.4],
-        [0.45, -0.4],
-        [-0.45, 0.4],
-        [0.45, 0.4],
-      ].map(([x, z], i) => (
-        <mesh key={i} position={[x * 1.06, 0.46, z * 1.06]} rotation={[z * 0.1, 0, -x * 0.1]} castShadow>
-          <boxGeometry args={[0.07, 0.95, 0.07]} />
-          {wood}
-        </mesh>
-      ))}
-      {/* seat frame + cushion */}
-      <mesh position={[0, 0.93, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.06, 0.08, 0.96]} />
-        {wood}
-      </mesh>
-      <RoundedBox args={[1.0, 0.1, 0.9]} radius={0.04} smoothness={3} position={[0, 1.0, 0]} castShadow receiveShadow>
-        <meshStandardMaterial color="#7b7e86" roughness={0.95} />
-      </RoundedBox>
-      {/* back posts + curved top rail */}
       {[-0.43, 0.43].map((x) => (
-        <mesh key={x} position={[x, 1.55, -0.44]} rotation={[-0.12, 0, 0]} castShadow>
-          <boxGeometry args={[0.07, 1.15, 0.07]} />
-          {wood}
+        <group key={x}>
+          {/* rear leg runs straight up into the backrest */}
+          <mesh position={[x, 1.0, -0.44]} castShadow>
+            <cylinderGeometry args={[0.045, 0.035, 2.0, 16]} />
+            {wood}
+          </mesh>
+          <mesh position={[x, 0.46, 0.38]} castShadow>
+            <cylinderGeometry args={[0.045, 0.028, 0.93, 16]} />
+            {wood}
+          </mesh>
+        </group>
+      ))}
+      <RoundedBox args={[1.02, 0.1, 0.96]} radius={0.04} position={[0, 0.91, 0]} castShadow receiveShadow>
+        {wood}
+      </RoundedBox>
+      <RoundedBox args={[0.94, 0.13, 0.86]} radius={0.06} smoothness={4} position={[0, 1.01, 0.02]} castShadow receiveShadow>
+        <meshStandardMaterial color="#6f737c" roughness={0.95} />
+      </RoundedBox>
+      <mesh geometry={rail} position={[0, 1.88, 0]} castShadow>
+        {wood}
+      </mesh>
+      <mesh position={[0, 1.45, -0.475]} rotation={[-0.07, 0, 0]} castShadow>
+        <boxGeometry args={[0.24, 0.94, 0.045]} />
+        {wood}
+      </mesh>
+    </group>
+  );
+}
+
+/** Glass filament bulbs on a draped wire, each with a soft halo on the wall. */
+function FairyLights({ lit }: { lit: number }) {
+  const halo = useMemo(() => glowTexture(), []);
+  const { wires, bulbs } = useMemo(() => {
+    const span = 2.4;
+    const wires: THREE.TubeGeometry[] = [];
+    const bulbs: [number, number][] = [];
+    for (let x = -19.2; x < 19.2; x += span) {
+      const curve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(x, 4.97, 0.35),
+        new THREE.Vector3(x + span / 2, 4.55, 0.35),
+        new THREE.Vector3(x + span, 4.97, 0.35),
+      );
+      wires.push(new THREE.TubeGeometry(curve, 24, 0.012, 6));
+      for (const t of [0.17, 0.5, 0.83]) {
+        const p = curve.getPoint(t);
+        bulbs.push([p.x, p.y]);
+      }
+    }
+    return { wires, bulbs };
+  }, []);
+  const on = 1 - lit * 0.55;
+  return (
+    <group>
+      {wires.map((g, i) => (
+        <mesh key={i} geometry={g}>
+          <meshStandardMaterial color="#2b2318" roughness={0.5} metalness={0.4} />
         </mesh>
       ))}
-      <mesh position={[0, 2.05, -0.5]} rotation={[Math.PI / 2, 0, Math.PI + 0.75]} castShadow>
-        <torusGeometry args={[0.55, 0.045, 10, 26, 1.5]} />
-        {wood}
-      </mesh>
-      <mesh position={[0, 1.5, -0.47]} rotation={[-0.12, 0, 0]} castShadow>
-        <boxGeometry args={[0.78, 0.09, 0.04]} />
-        {wood}
-      </mesh>
+      {bulbs.map(([x, y], i) => (
+        <group key={i} position={[x, y, 0.35]}>
+          <mesh position={[0, -0.045, 0]}>
+            <cylinderGeometry args={[0.035, 0.042, 0.08, 12]} />
+            <meshStandardMaterial color="#b08a4a" metalness={0.9} roughness={0.28} />
+          </mesh>
+          <mesh position={[0, -0.15, 0]} scale={[1, 1.3, 1]}>
+            <sphereGeometry args={[0.068, 20, 16]} />
+            <meshPhysicalMaterial color="#ffe3ae" emissive="#ffb347" emissiveIntensity={0.35 + on} roughness={0.05} clearcoat={1} transparent opacity={0.8} />
+          </mesh>
+          <mesh position={[0, -0.15, 0.09]}>
+            <sphereGeometry args={[0.022, 8, 8]} />
+            <meshBasicMaterial color="#fffaf0" toneMapped={false} />
+          </mesh>
+          <mesh position={[0, -0.15, -0.2]}>
+            <planeGeometry args={[0.8, 0.8]} />
+            <meshBasicMaterial map={halo} color="#ffbe62" transparent opacity={0.55 * on} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 }
@@ -960,19 +1028,27 @@ export default function Scene({ lit, onLit, playing, onRecord, scene }: ScenePro
       <StaticShadows lit={lit} playing={playing} />
       <Lights lit={lit} />
       <Shell lit={lit} />
-      <Backlight lit={lit} />
-      <Desk />
-      <Screen />
+      <FairyLights lit={lit} />
+      <group position={[DX, 0, 0]}>
+        <Backlight lit={lit} />
+        <Desk />
+        <Screen />
+        <Laptop />
+        <DeskLamp lit={lit} />
+        <Mug />
+        <Headphones />
+        <Plant position={[4.65, DESK_TOP, 1.0]} scale={0.38} pot="#c4793a" leaves={6} />
+        <RecordPlayer playing={playing} onRecord={onRecord} />
+        <Chair />
+        <Rug />
+        {/* warm strip light under the floating desk */}
+        <mesh position={[0, DESK_TOP - 0.215, 1.36]}>
+          <boxGeometry args={[8.8, 0.025, 0.05]} />
+          <meshBasicMaterial color="#ffd59a" toneMapped={false} />
+        </mesh>
+      </group>
       <Shelf />
-      <Laptop />
-      <DeskLamp lit={lit} />
-      <Mug />
-      <Headphones />
-      <Plant position={[4.65, DESK_TOP, 1.0]} scale={0.38} pot="#c4793a" leaves={6} />
-      <RecordPlayer playing={playing} onRecord={onRecord} />
       <FloorLamp lit={lit} onLit={onLit} />
-      <Chair />
-      <Rug />
       <FloorBooks />
       <Plant position={[6.9, FLOOR, 1.6]} scale={1.5} leaves={12} />
     </>

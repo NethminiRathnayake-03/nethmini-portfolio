@@ -36,27 +36,23 @@ export type WallCard = {
   /** which string the card hangs from, and its centre as % of stage width */
   string: string;
   cx: number;
-  /** resting tilt in degrees */
-  r: number;
 };
 
 /** Strings across the wall. x/y are % of the stage; sag is % of stage height. */
 export const strings = [
-  { id: "a", x1: 0.5, x2: 90, y0: 5, sag: 1.0 },
-  { id: "b", x1: 0.5, x2: 90, y0: 21.9, sag: 1.0 },
-  { id: "cl", x1: 0.5, x2: 33, y0: 38.8, sag: 1.0 },
-  { id: "cr", x1: 62, x2: 91, y0: 38.8, sag: 1.0 },
-  { id: "dl", x1: 9, x2: 21, y0: 55.7, sag: 1.0 },
-  { id: "dr", x1: 72, x2: 91, y0: 55.7, sag: 1.0 },
+  { id: "a", x1: 0.6, x2: 83.4, y0: 6.6, sag: 0.3 },
+  { id: "b", x1: 0.6, x2: 83.4, y0: 23.4, sag: 0.3 },
+  { id: "cl", x1: 0.6, x2: 28.2, y0: 40.2, sag: 0.2 },
+  { id: "cr", x1: 55.8, x2: 83.4, y0: 40.2, sag: 0.2 },
+  { id: "dl", x1: 9.8, x2: 19, y0: 57, sag: 0.1 },
+  { id: "dr", x1: 65, x2: 83.4, y0: 57, sag: 0.2 },
 ];
 
-export const CARD_W = 8.8;
-const cx = (i: number) => 5.0 + i * 9.9;
-/** the cluster to the right of the screen */
-const rx = (i: number) => 67.0 + i * 9.7;
-const tilts = [-2.2, 1.6, -1.2, 2.3, -1.7, 1.2, -2.4, 1.9, -1.4];
+export const CARD_W = 8.4;
+/** nine equal columns; the screen is centred on the fifth */
+const cx = (i: number) => 5.2 + i * 9.2;
 
-type Draft = Omit<WallCard, "string" | "cx" | "r">;
+type Draft = Omit<WallCard, "string" | "cx">;
 
 const projectDrafts: Draft[] = projects.map((p) => ({
   id: p.slug,
@@ -263,8 +259,8 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
   {
     string: "cr",
     cards: [
-      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), rx(0)],
-      [experienceCard, rx(1)],
+      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(6)],
+      [experienceCard, cx(7)],
       [
         snap(
           "snap-fit-kids",
@@ -275,7 +271,7 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
           "Snapshot · FIT Expo",
           "clay"
         ),
-        rx(2),
+        cx(8),
       ],
     ],
   },
@@ -296,14 +292,13 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
       ],
     ],
   },
-  { string: "dr", cards: [[certificatesCard, rx(1)], [contact, rx(2)]] },
+  { string: "dr", cards: [[certificatesCard, cx(7)], [contact, cx(8)]] },
 ];
 
 export const wallCards: WallCard[] = rows.flatMap((row) =>
-  row.cards.map(([d, x], i) => ({
+  row.cards.map(([d, x]) => ({
     ...d,
     string: row.string,
     cx: x,
-    r: tilts[(Math.round(x) + i) % tilts.length],
   }))
 );

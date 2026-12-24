@@ -197,7 +197,7 @@ export default function Room() {
           <Room3D lit={lit} onLit={changeLit} playing={playing} onRecord={toggleRecord} />
         </div>
         <div className="room-stage">
-          <RoomOverlay touched={touched} playing={playing} />
+          <RoomOverlay touched={touched} playing={playing} onRecord={toggleRecord} />
 
           <header className="room-top">
             <div className="room-id">
@@ -246,14 +246,11 @@ export default function Room() {
                     "--cx": card.cx,
                     "--cy": cardTop(card),
                     "--w": CARD_W,
-                    "--r": `${card.r}deg`,
                     "--i": i,
                   } as CSSProperties
                 }
               >
-                <div className="wc-gust">
-                  <div className="wc-sway">
-                    <motion.button
+                                    <motion.button
                       type="button"
                       layoutId={`card-${card.id}`}
                       className="wc-paper"
@@ -269,8 +266,6 @@ export default function Room() {
                         <span className="wc-title">{card.title}</span>
                       </span>
                     </motion.button>
-                  </div>
-                </div>
               </div>
             ))}
           </div>
