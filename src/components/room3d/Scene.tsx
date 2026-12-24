@@ -572,8 +572,8 @@ function Laptop() {
   const aluminium = <meshStandardMaterial color="#c4c8ce" metalness={0.85} roughness={0.32} />;
   return (
     <group
-      position={[-0.05, DESK_TOP, 0.85]}
-      scale={hover ? 1.26 : 1.2}
+      position={[-0.05, DESK_TOP, 1.0]}
+      scale={hover ? 1.19 : 1.15}
       onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         router.push("/home");
@@ -599,7 +599,7 @@ function Laptop() {
         <boxGeometry args={[0.5, 0.004, 0.28]} />
         <meshStandardMaterial color="#b4b8be" metalness={0.8} roughness={0.4} />
       </mesh>
-      <group position={[0, 0.05, -0.48]} rotation={[-0.34, 0, 0]}>
+      <group position={[0, 0.05, -0.48]} rotation={[-0.22, 0, 0]}>
         <RoundedBox args={[1.5, 0.98, 0.04]} radius={0.02} smoothness={3} position={[0, 0.49, 0]} castShadow>
           {aluminium}
         </RoundedBox>

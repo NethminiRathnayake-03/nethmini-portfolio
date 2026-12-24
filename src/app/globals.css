@@ -614,3 +614,13 @@ button.note:hover { rotate: 0deg; scale: 1.07; }
     --glass-line: inherit;
   }
 }
+
+/* top controls: one slim dark-glass style */
+.room .light-ctl, .room button.rec-btn {
+  color: #f3e3bd;
+  background: rgba(27, 21, 15, 0.82);
+  border: 1px solid rgba(227, 196, 138, 0.45);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+}
+.room button.rec-btn:hover { background: #2f251a; }
+.room .light-ctl input[type="range"] { width: 90px; height: 2px; accent-color: #e3c48a; }

@@ -16,7 +16,6 @@ import {
   Mail,
   Moon,
   Rocket,
-  Route,
   Sun,
   Trophy,
   User,
@@ -217,8 +216,8 @@ export default function Room() {
                 />
                 <Sun size={15} aria-hidden="true" />
               </label>
-              <Link href="/home" className="rec-btn">
-                <Route size={15} aria-hidden="true" />
+              {/* hidden until focused, so keyboard users can still reach the page */}
+              <Link href="/home" className="rec-btn sr-only focus:not-sr-only">
                 See my journey
               </Link>
               <button
