@@ -573,7 +573,7 @@ function Laptop() {
   return (
     <group
       position={[-0.05, DESK_TOP, 1.0]}
-      scale={hover ? 1.19 : 1.15}
+      scale={hover ? 1.02 : 0.98}
       onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         router.push("/home");
