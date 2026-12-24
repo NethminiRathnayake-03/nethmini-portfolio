@@ -12,6 +12,7 @@ type Props = {
   onLit?: (v: number) => void;
   playing?: boolean;
   onRecord?: () => void;
+  onJourney?: () => void;
   touched?: boolean;
 };
 
@@ -38,6 +39,7 @@ export default function RoomSvg({
   onLit,
   playing = false,
   onRecord,
+  onJourney,
   touched = true,
 }: Props) {
   const ref = useRef<SVGSVGElement>(null);
@@ -51,7 +53,7 @@ export default function RoomSvg({
   const day = now ? now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" }) : "";
   const id = (n: string) => `${part}-${n}`;
   const full = part === "full";
-  const viewBox = full ? "0 0 1600 1000" : "270 360 1060 470";
+  const viewBox = full ? "0 0 1600 1000" : "270 400 1060 430";
 
   const fromPointer = (e: PointerEvent) => {
     const r = ref.current?.getBoundingClientRect();
@@ -76,7 +78,7 @@ export default function RoomSvg({
     const x = -1550 + i * 66;
     return { x, y: 24 + Math.sin(i * 0.55) * 7 + (i % 2) * 4 };
   });
-  const seams = Array.from({ length: 14 }, (_, i) => -1400 + i * 340);
+  const tiles = Array.from({ length: 22 }, (_, i) => -1500 + i * 260);
 
   return (
     <svg
@@ -86,7 +88,7 @@ export default function RoomSvg({
       preserveAspectRatio={full ? "xMidYMid slice" : "xMidYMax slice"}
       aria-hidden={full ? undefined : true}
       role={full ? "group" : undefined}
-      aria-label={full ? "Study room illustration with a record player and a dimmable lamp" : undefined}
+      aria-label={full ? "Study room illustration with a laptop, a record player and a dimmable lamp" : undefined}
       focusable="false"
     >
       <defs>
@@ -115,28 +117,26 @@ export default function RoomSvg({
           <stop offset="0" stopColor="#1b2a3b" />
           <stop offset="1" stopColor="#0f1722" />
         </linearGradient>
-        <linearGradient id={id("led")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8a55ff" />
-          <stop offset="0.5" stopColor="#22d3ee" />
-          <stop offset="1" stopColor="#ff5fa2" />
+        <linearGradient id={id("lapscreen")} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2a2150" />
+          <stop offset="1" stopColor="#0f1d3a" />
         </linearGradient>
-        <filter id={id("blur")} x="-20%" y="-100%" width="140%" height="300%">
-          <feGaussianBlur stdDeviation="16" />
-        </filter>
         <linearGradient id={id("vinyl")} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#25262b" />
           <stop offset="1" stopColor="#0c0c0f" />
         </linearGradient>
       </defs>
 
-      {/* wall + floor, drawn well past the frame so the room fills any screen */}
+      {/* mustard accent wall, cream lower wall, tiled floor (drawn well past the frame) */}
       <rect x="-3000" y="-3000" width="7600" height="3772" fill={`url(#${id("wall")})`} />
-      <rect x="-3000" y="750" width="7600" height="24" style={fill("--base")} />
+      <rect x="-3000" y="668" width="7600" height="84" style={fill("--lower")} />
+      <rect x="-3000" y="666" width="7600" height="3" fill="#000" fillOpacity="0.12" />
+      <rect x="-3000" y="750" width="7600" height="22" style={fill("--base")} />
       <rect x="-3000" y="772" width="7600" height="3000" fill={`url(#${id("floor")})`} />
-      <g stroke="#000" strokeOpacity="0.14" strokeWidth="2">
-        <path d="M-3000 842H4600M-3000 912H4600M-3000 972H4600M-3000 1040H4600" />
-        {seams.map((x, i) => (
-          <path key={x} d={`M${x + (i % 3) * 90} ${[772, 842, 912, 972][i % 4]}v${[70, 70, 60, 70][i % 4]}`} />
+      <g stroke="#000" strokeOpacity="0.1" strokeWidth="2">
+        <path d="M-3000 840H4600M-3000 920H4600M-3000 1010H4600" />
+        {tiles.map((x, i) => (
+          <path key={x} d={`M${x} 772V840M${x + 130} 840V920M${x} 920V1010`} opacity={i % 2 ? 0.8 : 1} />
         ))}
       </g>
 
@@ -148,7 +148,7 @@ export default function RoomSvg({
 
       {/* rug */}
       <ellipse cx="800" cy="930" rx="440" ry="62" style={fill("--rug")} />
-      <ellipse cx="800" cy="930" rx="400" ry="50" fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="3" />
+      <ellipse cx="800" cy="930" rx="400" ry="50" fill="none" stroke="#fff" strokeOpacity="0.28" strokeWidth="3" />
 
       {/* floor plant, swaying in a little breeze */}
       <g>
@@ -167,8 +167,8 @@ export default function RoomSvg({
             ))}
           </g>
         </g>
-        <path d="M1440 860h84l-10 100h-64z" fill="#b5793e" />
-        <rect x="1436" y="854" width="92" height="14" rx="4" fill="#c58b50" />
+        <path d="M1440 860h84l-10 100h-64z" fill="#f1ece2" />
+        <rect x="1436" y="854" width="92" height="14" rx="4" fill="#ffffff" />
       </g>
 
       {/* books on the floor */}
@@ -178,33 +178,42 @@ export default function RoomSvg({
         <rect x="1294" y="893" width="122" height="21" rx="3" fill="#8a6a8f" />
       </g>
 
-      {/* slat wall panel with a colour-shifting LED backlight */}
+      {/* floating desk with hanging cabinets */}
       <g>
-        <g className="led-glow">
-          <rect x="560" y="372" width="500" height="60" rx="30" filter={`url(#${id("blur")})`} fill={`url(#${id("led")})`} />
-        </g>
-        <rect x="556" y="388" width="508" height="362" rx="12" style={fill("--slat")} />
-        <g stroke="#000" strokeOpacity="0.22" strokeWidth="2">
-          {Array.from({ length: 20 }, (_, i) => (
-            <path key={i} d={`M${580 + i * 24} 392V748`} />
-          ))}
-        </g>
-        <g stroke="#fff" strokeOpacity="0.07" strokeWidth="2">
-          {Array.from({ length: 20 }, (_, i) => (
-            <path key={i} d={`M${582 + i * 24} 392V748`} />
-          ))}
-        </g>
-        <rect x="556" y="386" width="508" height="5" rx="2.5" fill={`url(#${id("led")})`} className="led-strip" />
+        <rect x="340" y="773" width="230" height="66" rx="6" style={fill("--cab")} />
+        <path d="M455 773V839" stroke="#000" strokeOpacity="0.14" strokeWidth="2" />
+        <rect x="438" y="800" width="12" height="3" rx="1.5" fill="#000" fillOpacity="0.3" />
+        <rect x="460" y="800" width="12" height="3" rx="1.5" fill="#000" fillOpacity="0.3" />
+        <rect x="1000" y="773" width="260" height="66" rx="6" style={fill("--cab")} />
+        <rect x="1008" y="781" width="118" height="50" rx="4" style={fill("--niche")} />
+        <rect x="1008" y="781" width="118" height="8" rx="4" fill="#000" fillOpacity="0.18" />
+        <rect x="1160" y="800" width="12" height="3" rx="1.5" fill="#000" fillOpacity="0.3" />
+        <path d="M1130 773V839" stroke="#000" strokeOpacity="0.14" strokeWidth="2" />
+        <rect x="330" y="745" width="940" height="28" rx="6" style={fill("--desk")} />
+        <rect x="330" y="766" width="940" height="7" rx="3" style={fill("--desk-edge")} />
+        <rect x="334" y="747" width="932" height="4" rx="2" fill="#fff" fillOpacity="0.3" />
       </g>
 
-      {/* desk */}
+      {/* cube shelf and floating plank beside the TV */}
       <g>
-        <rect x="362" y="790" width="18" height="190" fill="#1b1d22" />
-        <rect x="1220" y="790" width="18" height="190" fill="#1b1d22" />
-        <rect x="372" y="860" width="856" height="8" fill="#1b1d22" />
-        <rect x="350" y="771" width="900" height="20" rx="3" style={fill("--desk-edge")} />
-        <rect x="330" y="745" width="940" height="28" rx="7" style={fill("--desk")} />
-        <rect x="334" y="747" width="932" height="4" rx="2" fill="#fff" fillOpacity="0.28" />
+        <rect x="540" y="436" width="76" height="96" rx="4" style={fill("--shelf")} />
+        <rect x="546" y="442" width="64" height="40" rx="2" style={fill("--shelf-in")} />
+        <rect x="546" y="488" width="64" height="38" rx="2" style={fill("--shelf-in")} />
+        <rect x="556" y="466" width="14" height="16" rx="2" fill="#f1ece2" />
+        <ellipse cx="563" cy="458" rx="7" ry="10" fill="#5b7f56" />
+        <ellipse cx="563" cy="456" rx="5" ry="9" fill="#6f8f6a" transform="rotate(20 563 466)" />
+        <rect x="578" y="472" width="26" height="10" rx="1.5" fill="#c9a63a" />
+        <rect x="581" y="462" width="22" height="10" rx="1.5" fill="#5c7c96" />
+        <rect x="550" y="508" width="34" height="9" rx="1.5" fill="#f1ece2" />
+        <rect x="554" y="499" width="28" height="9" rx="1.5" fill="#c0392b" fillOpacity="0.85" />
+        <rect x="588" y="496" width="16" height="22" rx="2" fill="#8a6a8f" />
+
+        <rect x="1010" y="520" width="68" height="8" rx="3" style={fill("--shelf")} />
+        <rect x="1018" y="502" width="14" height="18" rx="2" fill="#f1ece2" />
+        <ellipse cx="1025" cy="496" rx="8" ry="11" fill="#5b7f56" />
+        <path d="M1032 508q10 4 6 16" stroke="#6f8f6a" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <ellipse cx="1058" cy="512" rx="10" ry="8" fill="#e8dcc3" />
+        <rect x="1056" y="500" width="4" height="10" rx="2" fill="#fff" />
       </g>
 
       {/* desk things */}
@@ -217,45 +226,90 @@ export default function RoomSvg({
         <path d="M1064 720q16 2 0 16" fill="none" stroke="#efe7d3" strokeWidth="5" />
       </g>
 
-      {/* monitor */}
+      {/* wall-mounted TV */}
       <g>
-        <rect x="800" y="650" width="20" height="94" style={fill("--stand")} />
-        <rect x="738" y="736" width="144" height="10" rx="5" style={fill("--stand")} />
-        <rect x="610" y="402" width="400" height="252" rx="12" fill="#13161b" />
-        <rect x="620" y="412" width="380" height="232" rx="5" fill={`url(#${id("screen")})`} />
+        <rect x="624" y="650" width="372" height="5" rx="2" fill="#000" fillOpacity="0.2" />
+        <rect x="622" y="440" width="376" height="212" rx="7" fill="#101216" />
+        <rect x="629" y="447" width="362" height="198" rx="3" fill={`url(#${id("screen")})`} />
+        <path d="M629 447h140l-60 198H629z" fill="#fff" fillOpacity="0.035" />
         <text
           x="810"
-          y="502"
+          y="536"
           textAnchor="middle"
           fill="#f6efdf"
-          style={{ fontFamily: "var(--font-display)", fontSize: 38, fontWeight: 500 }}
+          style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 500 }}
         >
           Hey, I&rsquo;m Nethmini
         </text>
-        <text x="810" y="538" textAnchor="middle" fill="#b9c6d4" style={{ fontFamily: "var(--font-body)", fontSize: 15 }}>
+        <text x="810" y="570" textAnchor="middle" fill="#b9c6d4" style={{ fontFamily: "var(--font-body)", fontSize: 14 }}>
           Software engineer intern · Full-stack &amp; AI
         </text>
         {clock && (
           <>
-            <text x="984" y="440" textAnchor="end" fill="#e9f0f8" style={{ fontFamily: "var(--font-display)", fontSize: 22 }}>
+            <text x="980" y="474" textAnchor="end" fill="#e9f0f8" style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>
               {clock}
             </text>
-            <text x="984" y="458" textAnchor="end" fill="#8fa3b8" style={{ fontFamily: "var(--font-body)", fontSize: 12 }}>
+            <text x="980" y="490" textAnchor="end" fill="#8fa3b8" style={{ fontFamily: "var(--font-body)", fontSize: 11 }}>
               {day} · Colombo
             </text>
           </>
         )}
-        <text x="810" y="590" textAnchor="middle" fill="#f2c27a" style={{ fontFamily: "var(--font-body)", fontSize: 14 }}>
+        <text x="810" y="616" textAnchor="middle" fill="#f2c27a" style={{ fontFamily: "var(--font-body)", fontSize: 13 }}>
           Pick any card on the wall to open it
         </text>
-        <rect x="940" y="574" width="3" height="18" fill="#f2c27a" className="caret" />
+        <rect x="938" y="604" width="3" height="16" fill="#f2c27a" className="caret" />
       </g>
 
-      {/* keyboard + mouse */}
-      <rect x="690" y="730" width="240" height="14" rx="4" fill="#2a2e36" />
-      <rect x="696" y="732" width="228" height="3" rx="1.5" fill="#fff" fillOpacity="0.14" />
-      <ellipse cx="968" cy="738" rx="16" ry="7" fill="#2a2e36" />
-      <rect x="684" y="743" width="252" height="4" rx="2" fill={`url(#${id("led")})`} className="led-strip" />
+      {/* laptop: See my journey (opens the Home page) */}
+      <g
+        className="journey"
+        role={full ? "link" : undefined}
+        tabIndex={full ? 0 : undefined}
+        aria-label={full ? "See my journey: open the Home page" : undefined}
+        onClick={onJourney}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onJourney?.();
+          }
+        }}
+      >
+        <rect x="696" y="640" width="228" height="108" fill="transparent" />
+        <rect x="714" y="650" width="192" height="94" rx="12" fill="none" stroke="#ffd28a" strokeWidth="3" className="journey-ring" />
+        <rect x="722" y="656" width="176" height="82" rx="6" fill="#1b1d22" />
+        <rect x="727" y="661" width="166" height="72" rx="3" fill={`url(#${id("lapscreen")})`} />
+        <text x="810" y="688" textAnchor="middle" fill="#ffffff" style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 600 }}>
+          See my journey
+        </text>
+        <g className="journey-arrow">
+          <path d="M868 683l9 5-9 5" fill="none" stroke="#ffd28a" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <path d="M748 709H872" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
+        {[
+          [748, "#4f7bd0", "2023"],
+          [779, "#2f9e6e", "2024"],
+          [841, "#e0653f", "2025"],
+          [872, "#8a55c9", "2026"],
+        ].map(([x, c, y]) => (
+          <g key={String(y)}>
+            <circle cx={x as number} cy="709" r="4.5" fill={c as string} />
+            <text x={x as number} y="724" textAnchor="middle" fill="#c7d2e6" style={{ fontFamily: "var(--font-body)", fontSize: 8.5 }}>
+              {y as string}
+            </text>
+          </g>
+        ))}
+        <rect x="704" y="738" width="212" height="8" rx="4" fill="#cfd2d8" />
+        <rect x="778" y="738" width="64" height="3" rx="1.5" fill="#9ea3ac" />
+      </g>
+
+      {/* desk lamp */}
+      <g>
+        <polygon points="1120,628 1186,628 1300,745 1010,745" fill={`url(#${id("cone")})`} className="lamp-glow" />
+        <ellipse cx="1130" cy="742" rx="36" ry="6" fill="#26272c" />
+        <path d="M1130 740 L1100 640 L1150 586" fill="none" stroke="#26272c" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M1118 566 L1186 586 L1166 628 L1102 606 Z" fill="#2b2b31" />
+        <ellipse cx="1140" cy="620" rx="26" ry="7" fill="#fff0c4" className="lamp-bulb" transform="rotate(18 1140 620)" />
+      </g>
 
       {/* headphones on a stand */}
       <g>
@@ -273,15 +327,6 @@ export default function RoomSvg({
         <path className="steam s1" d="M1042 708q-6-10 0-18t0-16" />
         <path className="steam s2" d="M1050 708q-6-10 0-18t0-16" />
         <path className="steam s3" d="M1058 708q-6-10 0-18t0-16" />
-      </g>
-
-      {/* desk lamp */}
-      <g>
-        <polygon points="1120,628 1186,628 1300,745 1010,745" fill={`url(#${id("cone")})`} className="lamp-glow" />
-        <ellipse cx="1130" cy="742" rx="36" ry="6" fill="#26272c" />
-        <path d="M1130 740 L1100 640 L1150 586" fill="none" stroke="#26272c" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M1118 566 L1186 586 L1166 628 L1102 606 Z" fill="#e0a640" />
-        <ellipse cx="1140" cy="620" rx="26" ry="7" fill="#fff0c4" className="lamp-bulb" transform="rotate(18 1140 620)" />
       </g>
 
       <g className="lamp-glow" fill="#ffe7b0">
@@ -365,26 +410,9 @@ export default function RoomSvg({
           <rect x="38" y="578" width="108" height="10" rx="5" fill="#2a2420" />
           <rect x="38" y="766" width="108" height="10" rx="5" fill="#2a2420" />
 
-          {/* dimmer */}
           <rect x="62" y="790" width="60" height="150" rx="14" fill="#1d1e22" />
-          <rect
-            x="89"
-            y={KNOB_TOP}
-            width="6"
-            height={KNOB_BOTTOM - KNOB_TOP}
-            rx="3"
-            fill="#000"
-            fillOpacity="0.6"
-          />
-          <rect
-            x="89"
-            y={knobY}
-            width="6"
-            height={KNOB_BOTTOM - knobY}
-            rx="3"
-            fill="#ffc778"
-            fillOpacity="0.9"
-          />
+          <rect x="89" y={KNOB_TOP} width="6" height={KNOB_BOTTOM - KNOB_TOP} rx="3" fill="#000" fillOpacity="0.6" />
+          <rect x="89" y={knobY} width="6" height={KNOB_BOTTOM - knobY} rx="3" fill="#ffc778" fillOpacity="0.9" />
           <circle cx="92" cy={knobY} r="11" fill="#f6efdf" stroke="#ffc778" strokeWidth="3" className="knob" />
           <circle cx="92" cy="794" r="3" fill="#ffd9a0" />
           <circle cx="92" cy="934" r="3" fill="#6b6f78" />
@@ -436,16 +464,17 @@ export default function RoomSvg({
         <path className="cat-tail" d="M44 6q34 6 26 -22" fill="none" stroke="#d9a066" strokeWidth="9" strokeLinecap="round" />
       </g>
 
-      {/* chair, seen from behind */}
+      {/* wooden chair, seen from behind */}
       <g>
-        <rect x="793" y="934" width="14" height="30" style={fill("--stand")} />
-        <path d="M698 980 L800 958 L902 980" fill="none" stroke="#1b1d22" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="698" cy="984" r="8" fill="#1b1d22" />
-        <circle cx="800" cy="978" r="8" fill="#1b1d22" />
-        <circle cx="902" cy="984" r="8" fill="#1b1d22" />
-        <rect x="724" y="906" width="152" height="30" rx="14" style={fill("--chair-seat")} />
-        <rect x="734" y="802" width="132" height="108" rx="36" style={fill("--chair")} />
-        <rect x="748" y="816" width="104" height="80" rx="26" fill="#fff" fillOpacity="0.08" />
+        <g style={{ stroke: "var(--chair)" }} strokeWidth="7" strokeLinecap="round" fill="none">
+          <path d="M738 934L716 984M862 934L884 984M772 934L766 986M828 934L834 986" />
+        </g>
+        <rect x="722" y="902" width="156" height="34" rx="14" style={fill("--chair-seat")} />
+        <rect x="742" y="806" width="12" height="100" rx="6" style={fill("--chair")} />
+        <rect x="846" y="806" width="12" height="100" rx="6" style={fill("--chair")} />
+        <path d="M734 822 Q800 786 866 822" fill="none" style={{ stroke: "var(--chair)" }} strokeWidth="18" strokeLinecap="round" />
+        <path d="M752 862 Q800 846 848 862" fill="none" style={{ stroke: "var(--chair)" }} strokeWidth="8" strokeLinecap="round" />
+        <path d="M740 818 Q800 794 860 818" fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="4" strokeLinecap="round" />
       </g>
 
       {/* strings and fairy lights (full scene only) */}
@@ -471,9 +500,9 @@ export default function RoomSvg({
           ))}
           {strings.map((s) => (
             <g key={s.id}>
-              <path d={stringPath(s)} fill="none" stroke="#d8c8a2" strokeWidth="2.4" strokeLinecap="round" />
-              <circle cx={s.x1 * 16} cy={s.y0 * 10} r="5" fill="#b78f55" />
-              <circle cx={s.x2 * 16} cy={s.y0 * 10} r="5" fill="#b78f55" />
+              <path d={stringPath(s)} fill="none" stroke="#f3ead2" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx={s.x1 * 16} cy={s.y0 * 10} r="5" fill="#2b2b31" />
+              <circle cx={s.x2 * 16} cy={s.y0 * 10} r="5" fill="#2b2b31" />
             </g>
           ))}
         </g>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -15,6 +16,7 @@ import {
   Mail,
   Moon,
   Rocket,
+  Route,
   Sun,
   Trophy,
   User,
@@ -152,11 +154,16 @@ function CardModal({ card, onClose }: { card: WallCard; onClose: () => void }) {
 }
 
 export default function Room() {
-  const [lit, setLit] = useState(0.32);
+  const [lit, setLit] = useState(0.8);
   const [touched, setTouched] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState<WallCard | null>(null);
   const player = useRef<CalmPlayer | null>(null);
+  const router = useRouter();
+  useEffect(() => {
+    router.prefetch("/home");
+  }, [router]);
+  const openJourney = useCallback(() => router.push("/home"), [router]);
   const close = useCallback(() => setOpen(null), []);
 
   const changeLit = useCallback((v: number) => {
@@ -189,6 +196,7 @@ export default function Room() {
             onLit={changeLit}
             playing={playing}
             onRecord={toggleRecord}
+            onJourney={openJourney}
             touched={touched}
           />
           <div className="room-banner-box">
@@ -213,6 +221,10 @@ export default function Room() {
                 />
                 <Sun size={15} aria-hidden="true" />
               </label>
+              <Link href="/home" className="rec-btn">
+                <Route size={15} aria-hidden="true" />
+                See my journey
+              </Link>
               <button
                 type="button"
                 className="rec-btn"

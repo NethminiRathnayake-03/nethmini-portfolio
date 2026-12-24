@@ -66,22 +66,26 @@ body {
 
 /* --lit runs 0 (dark) to 1 (bright) and is set from the lamp dimmer */
 .room-wrap {
-  --lit: 0.32;
+  --lit: 0.8;
   --t: calc(var(--lit) * var(--lit));
-  --wall-top: color-mix(in srgb, #efe6d0 calc(var(--t) * 100%), #0e1620);
-  --wall-bot: color-mix(in srgb, #e1d3b3 calc(var(--t) * 100%), #182836);
-  --base: color-mix(in srgb, #c9bb98 calc(var(--t) * 100%), #0c141c);
-  --floor: color-mix(in srgb, #c19a6c calc(var(--t) * 100%), #3c291d);
-  --floor-2: color-mix(in srgb, #a9814f calc(var(--t) * 100%), #271a12);
-  --rug: color-mix(in srgb, #9bb5a3 calc(var(--t) * 100%), #4a3342);
-  --desk: color-mix(in srgb, #dcb98c calc(var(--t) * 100%), #7a5b3d);
-  --desk-edge: color-mix(in srgb, #b99565 calc(var(--t) * 100%), #55402a);
+  --wall-top: color-mix(in srgb, #dcb43c calc(var(--t) * 100%), #1f1707);
+  --wall-bot: color-mix(in srgb, #cfa22b calc(var(--t) * 100%), #17110a);
+  --lower: color-mix(in srgb, #f4ecda calc(var(--t) * 100%), #231d12);
+  --base: color-mix(in srgb, #e6dcc6 calc(var(--t) * 100%), #1a150c);
+  --floor: color-mix(in srgb, #eadfc8 calc(var(--t) * 100%), #2b251b);
+  --floor-2: color-mix(in srgb, #d8cbae calc(var(--t) * 100%), #1d1912);
+  --rug: color-mix(in srgb, #c5d2bf calc(var(--t) * 100%), #33463b);
+  --desk: color-mix(in srgb, #dcbc8e calc(var(--t) * 100%), #6a5030);
+  --desk-edge: color-mix(in srgb, #c5a06f calc(var(--t) * 100%), #4a3822);
+  --cab: color-mix(in srgb, #f6f1e7 calc(var(--t) * 100%), #4b453a);
+  --niche: color-mix(in srgb, #ab855b calc(var(--t) * 100%), #3a2c1c);
+  --shelf: color-mix(in srgb, #b78f60 calc(var(--t) * 100%), #4a3823);
+  --shelf-in: color-mix(in srgb, #8d6b43 calc(var(--t) * 100%), #2b2013);
   --stand: color-mix(in srgb, #3a3d44 calc(var(--t) * 100%), #1c1e23);
-  --chair: color-mix(in srgb, #5c8a9a calc(var(--t) * 100%), #24424f);
-  --chair-seat: color-mix(in srgb, #4b7685 calc(var(--t) * 100%), #1c3541);
-  --slat: color-mix(in srgb, #c49a6c calc(var(--t) * 100%), #3b2b1f);
-  --ink-wall: color-mix(in srgb, #2a2622 calc(max(0, var(--lit) - 0.62) * 263%), #f3ead6);
-  --glass: color-mix(in srgb, rgba(255, 255, 255, 0.7) calc(var(--t) * 100%), rgba(20, 28, 38, 0.55));
+  --chair: color-mix(in srgb, #bb8f5d calc(var(--t) * 100%), #4a3524);
+  --chair-seat: color-mix(in srgb, #8f969e calc(var(--t) * 100%), #2c3034);
+  --ink-wall: color-mix(in srgb, #2a2622 min(100%, calc(max(0, var(--lit) - 0.4) * 400%)), #f3ead6);
+  --glass: color-mix(in srgb, rgba(255, 255, 255, 0.7) calc(var(--lit) * 100%), rgba(20, 28, 38, 0.55));
   --glass-line: rgba(128, 128, 128, 0.35);
   --glow: calc(min(1, var(--lit) * 3.2) * (1 - var(--lit) * 0.82));
   min-height: 100svh;
@@ -548,3 +552,15 @@ html { scroll-behavior: smooth; }
   .led-glow, .led-strip, .steam, .mote, .cat-breath, .cat-tail { animation: none !important; }
   .steam { opacity: 0.3; }
 }
+
+/* the laptop that opens the Home page */
+.journey { cursor: pointer; outline-offset: 6px; }
+.journey:focus:not(:focus-visible) { outline: none; }
+.journey:focus-visible { outline: 2px solid #ffc778; }
+.journey-ring { opacity: 0.2; animation: ring 2.6s ease-in-out infinite; }
+.journey:hover .journey-ring { opacity: 0.9; animation: none; }
+@keyframes ring { 50% { opacity: 0.85; } }
+.journey-arrow { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+.journey:hover { filter: brightness(1.12); }
+@media (prefers-reduced-motion: reduce) { .journey-ring, .journey-arrow { animation: none; } }
