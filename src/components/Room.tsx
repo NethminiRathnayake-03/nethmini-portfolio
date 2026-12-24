@@ -22,8 +22,14 @@ import {
   User,
   Wrench,
 } from "lucide-react";
-import RoomSvg from "@/components/RoomSvg";
+import dynamic from "next/dynamic";
+import RoomOverlay from "@/components/RoomOverlay";
 import { CalmPlayer } from "@/lib/calmPlayer";
+
+const Room3D = dynamic(() => import("@/components/room3d/Room3D"), {
+  ssr: false,
+  loading: () => <div className="room-loading" aria-hidden="true" />,
+});
 import { CARD_W, strings, wallCards, type IconName, type WallCard } from "@/data/wall";
 import { accents } from "@/lib/accents";
 
@@ -154,7 +160,7 @@ function CardModal({ card, onClose }: { card: WallCard; onClose: () => void }) {
 }
 
 export default function Room() {
-  const [lit, setLit] = useState(0.8);
+  const [lit, setLit] = useState(0.62);
   const [touched, setTouched] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState<WallCard | null>(null);
@@ -163,7 +169,6 @@ export default function Room() {
   useEffect(() => {
     router.prefetch("/home");
   }, [router]);
-  const openJourney = useCallback(() => router.push("/home"), [router]);
   const close = useCallback(() => setOpen(null), []);
 
   const changeLit = useCallback((v: number) => {
@@ -188,20 +193,11 @@ export default function Room() {
   return (
     <div className="room-wrap" style={{ "--lit": lit } as CSSProperties}>
       <div className="room">
+        <div className="room-canvas">
+          <Room3D lit={lit} onLit={changeLit} playing={playing} onRecord={toggleRecord} />
+        </div>
         <div className="room-stage">
-          <RoomSvg
-            part="full"
-            className="room-scene"
-            lit={lit}
-            onLit={changeLit}
-            playing={playing}
-            onRecord={toggleRecord}
-            onJourney={openJourney}
-            touched={touched}
-          />
-          <div className="room-banner-box">
-            <RoomSvg part="desk" className="room-banner" lit={lit} />
-          </div>
+          <RoomOverlay touched={touched} playing={playing} />
 
           <header className="room-top">
             <div className="room-id">

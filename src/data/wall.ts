@@ -42,16 +42,18 @@ export type WallCard = {
 
 /** Strings across the wall. x/y are % of the stage; sag is % of stage height. */
 export const strings = [
-  { id: "a", x1: 1, x2: 99, y0: 5, sag: 1.0 },
-  { id: "b", x1: 1, x2: 99, y0: 21.9, sag: 1.0 },
-  { id: "cl", x1: 1, x2: 36, y0: 38.8, sag: 1.0 },
-  { id: "cr", x1: 66, x2: 99, y0: 38.8, sag: 1.0 },
-  { id: "dl", x1: 11.5, x2: 23, y0: 55.7, sag: 1.0 },
-  { id: "dr", x1: 77, x2: 99, y0: 55.7, sag: 1.0 },
+  { id: "a", x1: 0.5, x2: 90, y0: 5, sag: 1.0 },
+  { id: "b", x1: 0.5, x2: 90, y0: 21.9, sag: 1.0 },
+  { id: "cl", x1: 0.5, x2: 33, y0: 38.8, sag: 1.0 },
+  { id: "cr", x1: 62, x2: 91, y0: 38.8, sag: 1.0 },
+  { id: "dl", x1: 9, x2: 21, y0: 55.7, sag: 1.0 },
+  { id: "dr", x1: 72, x2: 91, y0: 55.7, sag: 1.0 },
 ];
 
 export const CARD_W = 8.8;
-const cx = (i: number) => 5.8 + i * 11.05;
+const cx = (i: number) => 5.0 + i * 9.9;
+/** the cluster to the right of the screen */
+const rx = (i: number) => 67.0 + i * 9.7;
 const tilts = [-2.2, 1.6, -1.2, 2.3, -1.7, 1.2, -2.4, 1.9, -1.4];
 
 type Draft = Omit<WallCard, "string" | "cx" | "r">;
@@ -261,8 +263,8 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
   {
     string: "cr",
     cards: [
-      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), cx(6)],
-      [experienceCard, cx(7)],
+      [industry("dart-global", "Dart Global", ["25-country client", "Project handover"]), rx(0)],
+      [experienceCard, rx(1)],
       [
         snap(
           "snap-fit-kids",
@@ -273,7 +275,7 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
           "Snapshot · FIT Expo",
           "clay"
         ),
-        cx(8),
+        rx(2),
       ],
     ],
   },
@@ -294,7 +296,7 @@ const rows: { string: string; cards: [Draft, number][] }[] = [
       ],
     ],
   },
-  { string: "dr", cards: [[certificatesCard, cx(7)], [contact, cx(8)]] },
+  { string: "dr", cards: [[certificatesCard, rx(1)], [contact, rx(2)]] },
 ];
 
 export const wallCards: WallCard[] = rows.flatMap((row) =>
